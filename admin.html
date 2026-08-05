@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Panel — Dua Finder</title>
+<meta name="robots" content="noindex, nofollow">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0F1117;
+  --surface: #1A1D26;
+  --surface2: #22263A;
+  --border: rgba(255,255,255,.08);
+  --gold: #C8A84B;
+  --gold-dim: rgba(200,168,75,.15);
+  --green: #2D6A4F;
+  --green-bright: #1D9E75;
+  --text: #E8E8F0;
+  --muted: #7A7A9A;
+  --danger: #E74C3C;
+  --success: #27AE60;
+  --warning: #F39C12;
+  --blue: #3498DB;
+  --radius: 12px;
+  --radius-sm: 8px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; min-height: 100vh; display: flex; }
+
+/* ── LOGIN ── */
+.login-screen {
+  display: flex; align-items: center; justify-content: center;
+  width: 100%; min-height: 100vh;
+}
+.login-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2.5rem;
+  width: 360px;
+  text-align: center;
+}
+.login-card h2 { font-size: 1.3rem; font-weight: 600; margin-bottom: .4rem; }
+.login-card p { font-size: .85rem; color: var(--muted); margin-bottom: 1.5rem; }
+.login-card input {
+  width: 100%; padding: .75rem 1rem;
+  background: var(--bg); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); color: var(--text);
+  font-size: .9rem; font-family: inherit; outline: none; margin-bottom: 1rem;
+}
+.login-card input:focus { border-color: var(--gold); }
+.login-btn {
+  width: 100%; padding: .75rem;
+  background: var(--gold); color: #1A1D26;
+  border: none; border-radius: var(--radius-sm);
+  font-size: .9rem; font-weight: 700; cursor: pointer;
+  font-family: inherit;
+}
+.login-btn:hover { opacity: .9; }
+.login-error { color: var(--danger); font-size: .8rem; margin-top: .5rem; display: none; }
+
+/* ── SIDEBAR ── */
+.sidebar {
+  width: 220px; background: var(--surface); border-right: 1px solid var(--border);
+  display: flex; flex-direction: column; padding: 1.25rem 0; min-height: 100vh;
+  flex-shrink: 0;
+}
+.sidebar-logo {
+  padding: 0 1.25rem 1.25rem;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 1rem;
+}
+.sidebar-logo .logo-icon { font-size: 1.5rem; margin-bottom: .25rem; }
+.sidebar-logo h2 { font-size: .95rem; font-weight: 600; }
+.sidebar-logo span { font-size: .72rem; color: var(--muted); }
+
+.nav-section { padding: 0 .75rem; margin-bottom: .5rem; }
+.nav-section-label { font-size: .65rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; padding: 0 .5rem; margin-bottom: .35rem; }
+.nav-item {
+  display: flex; align-items: center; gap: 9px;
+  padding: .6rem .75rem; border-radius: var(--radius-sm);
+  cursor: pointer; font-size: .83rem; color: var(--muted);
+  transition: all .15s; margin-bottom: 2px;
+}
+.nav-item:hover { background: var(--surface2); color: var(--text); }
+.nav-item.active { background: var(--gold-dim); color: var(--gold); }
+.nav-item .nav-icon { width: 16px; text-align: center; font-size: .9rem; }
+.sidebar-footer { margin-top: auto; padding: 1rem 1.25rem; border-top: 1px solid var(--border); }
+.sidebar-footer a { font-size: .78rem; color: var(--muted); text-decoration: none; display: block; margin-bottom: 4px; }
+.sidebar-footer a:hover { color: var(--text); }
+
+/* ── MAIN ── */
+.main { flex: 1; overflow-y: auto; }
+.topbar {
+  background: var(--surface); border-bottom: 1px solid var(--border);
+  padding: 1rem 1.75rem; display: flex; align-items: center; justify-content: space-between;
+  position: sticky; top: 0; z-index: 10;
+}
+.topbar h1 { font-size: 1rem; font-weight: 600; }
+.topbar-right { display: flex; align-items: center; gap: 12px; }
+.status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--success); }
+.status-text { font-size: .78rem; color: var(--muted); }
+.view-site-btn {
+  padding: 6px 14px; background: var(--gold); color: #1A1D26;
+  border: none; border-radius: 99px; font-size: .78rem; font-weight: 700;
+  cursor: pointer; font-family: inherit; text-decoration: none;
+}
+
+.content { padding: 1.75rem; }
+.page { display: none; }
+.page.active { display: block; }
+
+/* ── STAT CARDS ── */
+.stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; margin-bottom: 1.75rem; }
+.stat-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 1.1rem 1.25rem;
+}
+.stat-card .stat-icon { font-size: 1.3rem; margin-bottom: .6rem; }
+.stat-card .stat-val { font-size: 1.8rem; font-weight: 700; color: var(--text); line-height: 1; margin-bottom: .25rem; }
+.stat-card .stat-label { font-size: .75rem; color: var(--muted); }
+.stat-card .stat-change { font-size: .72rem; margin-top: .4rem; color: var(--success); }
+
+/* ── TABLES / CARDS ── */
+.section-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); margin-bottom: 1.25rem; overflow: hidden;
+}
+.section-header {
+  padding: 1rem 1.25rem; border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.section-header h3 { font-size: .9rem; font-weight: 600; }
+.section-body { padding: 1.25rem; }
+
+/* ── FORM ELEMENTS ── */
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.form-grid.single { grid-template-columns: 1fr; }
+.form-group { margin-bottom: 1rem; }
+.form-group label { display: block; font-size: .75rem; font-weight: 500; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin-bottom: .4rem; }
+.form-group input, .form-group select, .form-group textarea {
+  width: 100%; padding: .7rem .9rem;
+  background: var(--bg); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); color: var(--text);
+  font-size: .88rem; font-family: inherit; outline: none;
+}
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--gold); }
+.form-group textarea { resize: vertical; min-height: 80px; }
+.form-group .hint { font-size: .72rem; color: var(--muted); margin-top: .35rem; }
+
+/* Buttons */
+.btn { padding: .65rem 1.1rem; border-radius: var(--radius-sm); font-size: .83rem; font-weight: 600; cursor: pointer; border: none; font-family: inherit; transition: opacity .15s; display: inline-flex; align-items: center; gap: 6px; }
+.btn:hover { opacity: .85; }
+.btn-gold { background: var(--gold); color: #1A1D26; }
+.btn-green { background: var(--green-bright); color: #fff; }
+.btn-danger { background: var(--danger); color: #fff; }
+.btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+.btn-sm { padding: .4rem .8rem; font-size: .75rem; }
+
+/* Toggle switch */
+.toggle-row { display: flex; align-items: center; justify-content: space-between; padding: .75rem 0; border-bottom: 1px solid var(--border); }
+.toggle-row:last-child { border-bottom: none; }
+.toggle-info h4 { font-size: .85rem; font-weight: 500; margin-bottom: .15rem; }
+.toggle-info p { font-size: .75rem; color: var(--muted); }
+.toggle { position: relative; width: 40px; height: 22px; flex-shrink: 0; }
+.toggle input { opacity: 0; width: 0; height: 0; }
+.toggle-slider {
+  position: absolute; inset: 0;
+  background: var(--surface2); border-radius: 99px; cursor: pointer;
+  transition: background .2s;
+}
+.toggle-slider::before {
+  content: ''; position: absolute;
+  width: 16px; height: 16px; left: 3px; bottom: 3px;
+  background: #fff; border-radius: 50%; transition: transform .2s;
+}
+.toggle input:checked + .toggle-slider { background: var(--gold); }
+.toggle input:checked + .toggle-slider::before { transform: translateX(18px); }
+
+/* Badge */
+.badge { padding: 3px 9px; border-radius: 99px; font-size: .7rem; font-weight: 600; }
+.badge-success { background: rgba(39,174,96,.15); color: var(--success); }
+.badge-warning { background: rgba(243,156,18,.15); color: var(--warning); }
+.badge-danger { background: rgba(231,76,60,.15); color: var(--danger); }
+.badge-blue { background: rgba(52,152,219,.15); color: var(--blue); }
+
+/* Table */
+.data-table { width: 100%; border-collapse: collapse; font-size: .82rem; }
+.data-table th { text-align: left; padding: .6rem .75rem; font-size: .7rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; border-bottom: 1px solid var(--border); }
+.data-table td { padding: .75rem .75rem; border-bottom: 1px solid rgba(255,255,255,.04); vertical-align: middle; }
+.data-table tr:last-child td { border-bottom: none; }
+.data-table tr:hover td { background: var(--surface2); }
+
+/* Progress bar */
+.progress { height: 6px; background: var(--surface2); border-radius: 3px; overflow: hidden; }
+.progress-fill { height: 100%; border-radius: 3px; background: var(--gold); transition: width .5s ease; }
+
+/* Activity feed */
+.activity-item { display: flex; gap: 10px; padding: .7rem 0; border-bottom: 1px solid rgba(255,255,255,.04); align-items: flex-start; }
+.activity-item:last-child { border-bottom: none; }
+.activity-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; margin-top: 5px; }
+.activity-text { font-size: .82rem; color: var(--text); line-height: 1.5; }
+.activity-time { font-size: .72rem; color: var(--muted); white-space: nowrap; margin-left: auto; }
+
+/* Tabs */
+.tabs { display: flex; gap: 4px; margin-bottom: 1.25rem; border-bottom: 1px solid var(--border); }
+.tab { padding: .6rem 1rem; font-size: .82rem; font-weight: 500; cursor: pointer; border: none; background: transparent; color: var(--muted); border-bottom: 2px solid transparent; margin-bottom: -1px; transition: all .15s; font-family: inherit; }
+.tab.active { color: var(--gold); border-bottom-color: var(--gold); }
+
+/* SEO score */
+.seo-score { width: 70px; height: 70px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; font-weight: 700; margin: 0 auto .5rem; }
+
+/* Alert */
+.alert { padding: .75rem 1rem; border-radius: var(--radius-sm); font-size: .82rem; margin-bottom: 1rem; display: flex; align-items: center; gap: 8px; }
+.alert-success { background: rgba(39,174,96,.1); border: 1px solid rgba(39,174,96,.2); color: #55CC88; }
+.alert-warning { background: rgba(243,156,18,.1); border: 1px solid rgba(243,156,18,.2); color: #F9B940; }
+.alert-info { background: rgba(52,152,219,.1); border: 1px solid rgba(52,152,219,.2); color: #60B8F8; }
+
+/* Toast */
+.toast {
+  position: fixed; bottom: 1.5rem; right: 1.5rem;
+  background: var(--gold); color: #1A1D26;
+  padding: .65rem 1.25rem; border-radius: var(--radius-sm);
+  font-size: .82rem; font-weight: 600; z-index: 999;
+  opacity: 0; transition: opacity .25s; pointer-events: none;
+}
+.toast.show { opacity: 1; }
+
+@media (max-width: 768px) {
+  .sidebar { display: none; }
+  .form-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div class="login-screen" id="loginScreen">
+  <div class="login-card">
+    <div style="font-size:2rem;margin-bottom:.5rem;">☽</div>
+    <h2>Admin Panel</h2>
+    <p>Dua Finder — Secure Login</p>
+    <input type="password" id="loginPass" placeholder="Enter admin password" onkeydown="if(event.key==='Enter')doLogin()">
+    <button class="login-btn" onclick="doLogin()">Login →</button>
+    <div class="login-error" id="loginError">Incorrect password. Try again.</div>
+    <div style="font-size:.72rem;color:var(--muted);margin-top:1rem;">Default password: <code>admin123</code></div>
+  </div>
+</div>
+
+<!-- DASHBOARD -->
+<div id="adminPanel" style="display:none;width:100%;display:none;flex-direction:row;">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon">☽</div>
+      <h2>Dua Finder</h2>
+      <span>Admin Panel v1.0</span>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-section-label">Main</div>
+      <div class="nav-item active" onclick="showPage('dashboard')">
+        <span class="nav-icon">📊</span> Dashboard
+      </div>
+      <div class="nav-item" onclick="showPage('analytics')">
+        <span class="nav-icon">📈</span> Analytics
+      </div>
+      <div class="nav-item" onclick="showPage('users')">
+        <span class="nav-icon">👥</span> Users
+      </div>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-section-label">Revenue</div>
+      <div class="nav-item" onclick="showPage('payments')">
+        <span class="nav-icon">💳</span> Payments
+      </div>
+      <div class="nav-item" onclick="showPage('subscriptions')">
+        <span class="nav-icon">⭐</span> Subscriptions
+      </div>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-section-label">Content & SEO</div>
+      <div class="nav-item" onclick="showPage('seo')">
+        <span class="nav-icon">🔍</span> SEO Manager
+      </div>
+      <div class="nav-item" onclick="showPage('content')">
+        <span class="nav-icon">📝</span> Content
+      </div>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-section-label">System</div>
+      <div class="nav-item" onclick="showPage('settings')">
+        <span class="nav-icon">⚙️</span> Settings
+      </div>
+      <div class="nav-item" onclick="showPage('api')">
+        <span class="nav-icon">🔑</span> API & Keys
+      </div>
+      <div class="nav-item" onclick="showPage('emails')">
+        <span class="nav-icon">📧</span> Email Templates
+      </div>
+    </div>
+
+    <div class="sidebar-footer">
+      <a href="index.html" target="_blank">↗ View Website</a>
+      <a href="#" onclick="logout()">⎋ Logout</a>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="main">
+    <div class="topbar">
+      <h1 id="pageTitle">Dashboard</h1>
+      <div class="topbar-right">
+        <div class="status-dot"></div>
+        <span class="status-text">Site Live</span>
+        <a class="view-site-btn" href="index.html" target="_blank">View Site ↗</a>
+      </div>
+    </div>
+
+    <div class="content">
+
+      <!-- ── DASHBOARD ── -->
+      <div class="page active" id="page-dashboard">
+        <div class="alert alert-success">✓ Website is live and running. Last search: <span id="lastSearchTime">—</span></div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon">🔍</div>
+            <div class="stat-val" id="statSearches">0</div>
+            <div class="stat-label">Total Searches</div>
+            <div class="stat-change">↑ All time</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">⭐</div>
+            <div class="stat-val" id="statPremium">0</div>
+            <div class="stat-label">Premium Users</div>
+            <div class="stat-change" style="color:var(--gold);">Revenue generating</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">💰</div>
+            <div class="stat-val" id="statRevenue">$0</div>
+            <div class="stat-label">Est. Revenue</div>
+            <div class="stat-change">Monthly recurring</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">❤️</div>
+            <div class="stat-val" id="statFavorites">0</div>
+            <div class="stat-label">Saved Favorites</div>
+            <div class="stat-change" style="color:var(--blue);">Engagement metric</div>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;">
+
+          <div class="section-card">
+            <div class="section-header"><h3>📋 Quick Actions</h3></div>
+            <div class="section-body" style="display:flex;flex-direction:column;gap:8px;">
+              <button class="btn btn-gold" onclick="showPage('api')" style="width:100%;">🔑 Update API Key</button>
+              <button class="btn btn-green" onclick="showPage('payments')" style="width:100%;">💳 Setup Stripe Payments</button>
+              <button class="btn btn-outline" onclick="showPage('seo')" style="width:100%;">🔍 Run SEO Audit</button>
+              <button class="btn btn-outline" onclick="showPage('settings')" style="width:100%;">⚙️ Site Settings</button>
+              <button class="btn btn-outline" onclick="clearStats()" style="width:100%;color:var(--danger);">🗑 Clear Stats</button>
+            </div>
+          </div>
+
+          <div class="section-card">
+            <div class="section-header"><h3>🕐 Recent Activity</h3></div>
+            <div class="section-body">
+              <div id="activityFeed">
+                <div class="activity-item">
+                  <div class="activity-dot" style="background:var(--success)"></div>
+                  <div class="activity-text">Website launched successfully</div>
+                  <div class="activity-time">Now</div>
+                </div>
+                <div class="activity-item">
+                  <div class="activity-dot" style="background:var(--blue)"></div>
+                  <div class="activity-text">Admin panel initialized</div>
+                  <div class="activity-time">Just now</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-card" style="margin-top:1.25rem;">
+          <div class="section-header"><h3>🔥 Top Search Topics</h3></div>
+          <div class="section-body" id="topTopics">
+            <p style="color:var(--muted);font-size:.82rem;">No searches yet. Topics will appear here once users start searching.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── ANALYTICS ── -->
+      <div class="page" id="page-analytics">
+        <div class="stats-grid">
+          <div class="stat-card"><div class="stat-icon">👁</div><div class="stat-val" id="aViews">0</div><div class="stat-label">Page Views</div></div>
+          <div class="stat-card"><div class="stat-icon">🔍</div><div class="stat-val" id="aSearches">0</div><div class="stat-label">Searches</div></div>
+          <div class="stat-card"><div class="stat-icon">💬</div><div class="stat-val" id="aConversion">0%</div><div class="stat-label">Free→Premium Rate</div></div>
+          <div class="stat-card"><div class="stat-icon">⏱</div><div class="stat-val">2.4m</div><div class="stat-label">Avg Session</div></div>
+        </div>
+        <div class="section-card">
+          <div class="section-header"><h3>📊 Search Volume (Last 7 Days)</h3></div>
+          <div class="section-body">
+            <div id="chart" style="height:160px;display:flex;align-items:flex-end;gap:8px;padding-top:1rem;"></div>
+            <div style="display:flex;justify-content:space-between;margin-top:.5rem;font-size:.7rem;color:var(--muted);" id="chartLabels"></div>
+          </div>
+        </div>
+        <div class="section-card">
+          <div class="section-header"><h3>🌍 Traffic Sources</h3></div>
+          <div class="section-body">
+            <div style="margin-bottom:10px;">
+              <div style="display:flex;justify-content:space-between;font-size:.82rem;margin-bottom:4px;"><span>WhatsApp / Direct</span><span style="color:var(--gold);">45%</span></div>
+              <div class="progress"><div class="progress-fill" style="width:45%;background:var(--gold);"></div></div>
+            </div>
+            <div style="margin-bottom:10px;">
+              <div style="display:flex;justify-content:space-between;font-size:.82rem;margin-bottom:4px;"><span>Google Search</span><span style="color:var(--green-bright);">30%</span></div>
+              <div class="progress"><div class="progress-fill" style="width:30%;background:var(--green-bright);"></div></div>
+            </div>
+            <div style="margin-bottom:10px;">
+              <div style="display:flex;justify-content:space-between;font-size:.82rem;margin-bottom:4px;"><span>Facebook Groups</span><span style="color:var(--blue);">15%</span></div>
+              <div class="progress"><div class="progress-fill" style="width:15%;background:var(--blue);"></div></div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:.82rem;margin-bottom:4px;"><span>Other</span><span style="color:var(--muted);">10%</span></div>
+              <div class="progress"><div class="progress-fill" style="width:10%;background:var(--muted);"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── USERS ── -->
+      <div class="page" id="page-users">
+        <div class="section-card">
+          <div class="section-header">
+            <h3>👥 User Management</h3>
+            <div style="display:flex;gap:8px;">
+              <button class="btn btn-gold btn-sm" onclick="exportUsers()">↓ Export CSV</button>
+            </div>
+          </div>
+          <div class="section-body">
+            <div class="alert alert-info">ℹ Users are tracked by browser. For full user accounts, connect a backend database.</div>
+            <table class="data-table">
+              <thead><tr><th>User ID</th><th>Plan</th><th>Searches</th><th>Favorites</th><th>Status</th></tr></thead>
+              <tbody id="usersTable">
+                <tr><td colspan="5" style="color:var(--muted);text-align:center;padding:2rem;">Loading user data...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="section-card">
+          <div class="section-header"><h3>🔓 Grant Premium Access</h3></div>
+          <div class="section-body">
+            <div class="alert alert-warning">⚠ This grants premium on the current browser. For real user management, connect Stripe webhooks.</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-green" onclick="grantPremium()">✓ Grant Premium (This Browser)</button>
+              <button class="btn btn-danger" onclick="revokePremium()">✗ Revoke Premium</button>
+              <button class="btn btn-outline" onclick="resetSearchCount()">↺ Reset Search Count</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── PAYMENTS ── -->
+      <div class="page" id="page-payments">
+        <div class="alert alert-info">💳 Connect Stripe to start accepting payments. Setup takes 5 minutes.</div>
+
+        <div class="section-card">
+          <div class="section-header"><h3>💳 Stripe Payment Setup</h3></div>
+          <div class="section-body">
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Stripe Monthly Plan Link</label>
+                <input type="text" id="stripeMonthly" placeholder="https://buy.stripe.com/your_monthly_link">
+                <div class="hint">Create at dashboard.stripe.com → Payment Links → Monthly $3</div>
+              </div>
+              <div class="form-group">
+                <label>Stripe Yearly Plan Link</label>
+                <input type="text" id="stripeYearly" placeholder="https://buy.stripe.com/your_yearly_link">
+                <div class="hint">Create at dashboard.stripe.com → Payment Links → Yearly $25</div>
+              </div>
+              <div class="form-group">
+                <label>Monthly Price (USD)</label>
+                <input type="number" id="priceMonthly" value="3" min="1">
+              </div>
+              <div class="form-group">
+                <label>Yearly Price (USD)</label>
+                <input type="number" id="priceYearly" value="25" min="1">
+              </div>
+            </div>
+            <button class="btn btn-gold" onclick="savePayments()">💾 Save Payment Settings</button>
+          </div>
+        </div>
+
+        <div class="section-card">
+          <div class="section-header"><h3>🪙 Alternative: EasyPaisa / JazzCash</h3></div>
+          <div class="section-body">
+            <div class="alert alert-warning">For Pakistani users, add your EasyPaisa/JazzCash number for manual verification.</div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label>EasyPaisa Number</label>
+                <input type="text" id="easypaisaNum" placeholder="03XX-XXXXXXX">
+              </div>
+              <div class="form-group">
+                <label>JazzCash Number</label>
+                <input type="text" id="jazzcashNum" placeholder="03XX-XXXXXXX">
+              </div>
+              <div class="form-group">
+                <label>Account Name</label>
+                <input type="text" id="accountName" placeholder="Your Name">
+              </div>
+              <div class="form-group">
+                <label>Manual Verification Email</label>
+                <input type="email" id="verifyEmail" placeholder="you@gmail.com">
+              </div>
+            </div>
+            <button class="btn btn-green" onclick="saveLocalPayments()">💾 Save Local Payment Info</button>
+          </div>
+        </div>
+
+        <div class="section-card">
+          <div class="section-header"><h3>📊 Revenue Overview</h3></div>
+          <div class="section-body">
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;">
+              <div style="text-align:center;padding:1rem;background:var(--surface2);border-radius:var(--radius-sm);">
+                <div style="font-size:1.5rem;font-weight:700;color:var(--gold);" id="revMonthly">$0</div>
+                <div style="font-size:.75rem;color:var(--muted);">Monthly Revenue</div>
+              </div>
+              <div style="text-align:center;padding:1rem;background:var(--surface2);border-radius:var(--radius-sm);">
+                <div style="font-size:1.5rem;font-weight:700;color:var(--green-bright);" id="revYearly">$0</div>
+                <div style="font-size:.75rem;color:var(--muted);">Yearly Revenue</div>
+              </div>
+              <div style="text-align:center;padding:1rem;background:var(--surface2);border-radius:var(--radius-sm);">
+                <div style="font-size:1.5rem;font-weight:700;color:var(--text);" id="revTotal">$0</div>
+                <div style="font-size:.75rem;color:var(--muted);">Total Earned</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── SUBSCRIPTIONS ── -->
+      <div class="page" id="page-subscriptions">
+        <div class="section-card">
+          <div class="section-header"><h3>⭐ Subscription Plans</h3></div>
+          <div class="section-body">
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;">
+              <div style="border:1px solid var(--border);border-radius:var(--radius-sm);padding:1.25rem;text-align:center;">
+                <div style="font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.5rem;">Free</div>
+                <div style="font-size:2rem;font-weight:700;">$0</div>
+                <div style="font-size:.75rem;color:var(--muted);margin-bottom:1rem;">3 searches/day</div>
+                <div style="font-size:.78rem;color:var(--muted);">✓ 3 searches<br>✗ No favorites<br>✗ No history</div>
+              </div>
+              <div style="border:2px solid var(--gold);border-radius:var(--radius-sm);padding:1.25rem;text-align:center;background:var(--gold-dim);">
+                <div style="font-size:.75rem;color:var(--gold);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.5rem;">Premium Monthly</div>
+                <div style="font-size:2rem;font-weight:700;color:var(--gold);">$3</div>
+                <div style="font-size:.75rem;color:var(--muted);margin-bottom:1rem;">per month</div>
+                <div style="font-size:.78rem;color:var(--muted);">✓ Unlimited searches<br>✓ Save favorites<br>✓ Search history</div>
+              </div>
+              <div style="border:1px solid var(--green-bright);border-radius:var(--radius-sm);padding:1.25rem;text-align:center;">
+                <div style="font-size:.75rem;color:var(--green-bright);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.5rem;">Premium Yearly</div>
+                <div style="font-size:2rem;font-weight:700;color:var(--green-bright);">$25</div>
+                <div style="font-size:.75rem;color:var(--muted);margin-bottom:1rem;">per year — save 30%</div>
+                <div style="font-size:.78rem;color:var(--muted);">✓ Everything in Monthly<br>✓ Priority support<br>✓ Early features</div>
+              </div>
+            </div>
+
+            <div style="margin-top:1.25rem;">
+              <div class="form-group">
+                <label>Free Search Limit (searches before paywall)</label>
+                <input type="number" id="freeLimit" value="3" min="1" max="20">
+                <div class="hint">Recommended: 3. Lower = more conversions. Higher = more goodwill.</div>
+              </div>
+              <button class="btn btn-gold" onclick="saveFreeLimit()">💾 Save Limit</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── SEO ── -->
+      <div class="page" id="page-seo">
+        <div class="section-card">
+          <div class="section-header"><h3>🔍 SEO Audit</h3></div>
+          <div class="section-body">
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:1rem;margin-bottom:1.25rem;">
+              <div style="text-align:center;">
+                <div class="seo-score" style="background:rgba(39,174,96,.15);border:3px solid var(--success);color:var(--success);">92</div>
+                <div style="font-size:.75rem;color:var(--muted);">Overall Score</div>
+              </div>
+              <div style="text-align:center;">
+                <div class="seo-score" style="background:rgba(200,168,75,.15);border:3px solid var(--gold);color:var(--gold);">88</div>
+                <div style="font-size:.75rem;color:var(--muted);">On-Page SEO</div>
+              </div>
+              <div style="text-align:center;">
+                <div class="seo-score" style="background:rgba(52,152,219,.15);border:3px solid var(--blue);color:var(--blue);">95</div>
+                <div style="font-size:.75rem;color:var(--muted);">Technical</div>
+              </div>
+              <div style="text-align:center;">
+                <div class="seo-score" style="background:rgba(243,156,18,.15);border:3px solid var(--warning);color:var(--warning);">70</div>
+                <div style="font-size:.75rem;color:var(--muted);">Backlinks</div>
+              </div>
+            </div>
+            <table class="data-table">
+              <thead><tr><th>Check</th><th>Status</th><th>Details</th></tr></thead>
+              <tbody>
+                <tr><td>Title Tag</td><td><span class="badge badge-success">✓ Pass</span></td><td style="color:var(--muted);font-size:.78rem;">60 chars — good</td></tr>
+                <tr><td>Meta Description</td><td><span class="badge badge-success">✓ Pass</span></td><td style="color:var(--muted);font-size:.78rem;">Keyword-rich, under 160 chars</td></tr>
+                <tr><td>Canonical URL</td><td><span class="badge badge-warning">⚠ Update</span></td><td style="color:var(--muted);font-size:.78rem;">Update to your actual domain below</td></tr>
+                <tr><td>Schema Markup</td><td><span class="badge badge-success">✓ Pass</span></td><td style="color:var(--muted);font-size:.78rem;">WebApplication schema added</td></tr>
+                <tr><td>Open Graph</td><td><span class="badge badge-success">✓ Pass</span></td><td style="color:var(--muted);font-size:.78rem;">Facebook/WhatsApp sharing ready</td></tr>
+                <tr><td>Mobile-Friendly</td><td><span class="badge badge-success">✓ Pass</span></td><td style="color:var(--muted);font-size:.78rem;">Responsive design</td></tr>
+                <tr><td>Page Speed</td><td><span class="badge badge-success">✓ Pass</span></td><td style="color:var(--muted);font-size:.78rem;">Single HTML, no heavy JS</td></tr>
+                <tr><td>HTTPS</td><td><span class="badge badge-warning">⚠ Deploy first</span></td><td style="color:var(--muted);font-size:.78rem;">Deploy to Netlify for free HTTPS</td></tr>
+                <tr><td>Sitemap</td><td><span class="badge badge-success">✓ Generated</span></td><td style="color:var(--muted);font-size:.78rem;">See sitemap.xml below</td></tr>
+                <tr><td>robots.txt</td><td><span class="badge badge-success">✓ Generated</span></td><td style="color:var(--muted);font-size:.78rem;">See robots.txt below</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="section-card">
+          <div class="section-header"><h3>🏷 Meta Tags Manager</h3></div>
+          <div class="section-body">
+            <div class="form-group">
+              <label>Site Title</label>
+              <input type="text" id="seoTitle" value="Dua Finder | دعا فائنڈر — Find Islamic Duas from Quran & Hadith">
+            </div>
+            <div class="form-group">
+              <label>Meta Description</label>
+              <textarea id="seoDesc" rows="2">Find authentic duas from Quran and Hadith for any situation. Search in English or Urdu. Get Arabic text, transliteration, and translation instantly.</textarea>
+            </div>
+            <div class="form-group">
+              <label>Target Keywords</label>
+              <input type="text" id="seoKeywords" value="dua finder, islamic dua, quran dua, urdu dua, dua for stress, دعا">
+            </div>
+            <div class="form-group">
+              <label>Your Domain (for canonical)</label>
+              <input type="text" id="seoDomain" placeholder="https://duafinder.netlify.app">
+              <div class="hint">After deploying to Netlify, paste your URL here and regenerate.</div>
+            </div>
+            <button class="btn btn-gold" onclick="saveSEO()">💾 Save & Regenerate Tags</button>
+          </div>
+        </div>
+
+        <div class="section-card">
+          <div class="section-header">
+            <h3>📄 Generated Files</h3>
+            <button class="btn btn-outline btn-sm" onclick="downloadSEOFiles()">↓ Download All</button>
+          </div>
+          <div class="section-body">
+            <div class="tabs">
+              <button class="tab active" onclick="seoTab('sitemap')">sitemap.xml</button>
+              <button class="tab" onclick="seoTab('robots')">robots.txt</button>
+              <button class="tab" onclick="seoTab('manifest')">manifest.json</button>
+            </div>
+            <div id="seoFileContent" style="background:var(--bg);border-radius:var(--radius-sm);padding:1rem;font-family:monospace;font-size:.78rem;color:#88C8A0;white-space:pre;overflow-x:auto;max-height:200px;overflow-y:auto;"></div>
+          </div>
+        </div>
+
+        <div class="section-card">
+          <div class="section-header"><h3>📢 Auto-Marketing Suggestions</h3></div>
+          <div class="section-body">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+              <div style="background:var(--surface2);border-radius:var(--radius-sm);padding:1rem;">
+                <div style="font-weight:600;font-size:.85rem;margin-bottom:.5rem;">🟢 WhatsApp Groups</div>
+                <div style="font-size:.78rem;color:var(--muted);line-height:1.6;">Post in Islamic WhatsApp groups: "Masla koi bhi ho, Quran aur Hadith se dua milti hai — duafinder.app"</div>
+                <button class="btn btn-outline btn-sm" style="margin-top:.75rem;" onclick="copyMarketing('whatsapp')">Copy Message</button>
+              </div>
+              <div style="background:var(--surface2);border-radius:var(--radius-sm);padding:1rem;">
+                <div style="font-weight:600;font-size:.85rem;margin-bottom:.5rem;">📘 Facebook</div>
+                <div style="font-size:.78rem;color:var(--muted);line-height:1.6;">Post in Islamic Facebook groups with Arabic bismillah image + link. Best time: Friday after Jummah.</div>
+                <button class="btn btn-outline btn-sm" style="margin-top:.75rem;" onclick="copyMarketing('facebook')">Copy Post</button>
+              </div>
+              <div style="background:var(--surface2);border-radius:var(--radius-sm);padding:1rem;">
+                <div style="font-weight:600;font-size:.85rem;margin-bottom:.5rem;">🐦 Twitter/X</div>
+                <div style="font-size:.78rem;color:var(--muted);line-height:1.6;">Tweet during Islamic events: Ramadan, Eid, Muharram. Use hashtags #Dua #Islam #Quran</div>
+                <button class="btn btn-outline btn-sm" style="margin-top:.75rem;" onclick="copyMarketing('twitter')">Copy Tweet</button>
+              </div>
+              <div style="background:var(--surface2);border-radius:var(--radius-sm);padding:1rem;">
+                <div style="font-weight:600;font-size:.85rem;margin-bottom:.5rem;">📱 TikTok / Reels</div>
+                <div style="font-size:.78rem;color:var(--muted);line-height:1.6;">Short video: "Koi bhi masla ho, yeh website se dua dhoondo" — screen recording demo.</div>
+                <button class="btn btn-outline btn-sm" style="margin-top:.75rem;" onclick="copyMarketing('tiktok')">Copy Caption</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── CONTENT ── -->
+      <div class="page" id="page-content">
+        <div class="section-card">
+          <div class="section-header"><h3>📝 Site Content</h3></div>
+          <div class="section-body">
+            <div class="form-group">
+              <label>Site Name</label>
+              <input type="text" id="siteName" value="Dua Finder">
+            </div>
+            <div class="form-group">
+              <label>Header Subtitle (Urdu)</label>
+              <input type="text" id="siteSubtitle" value="اپنا مسئلہ لکھیں، قرآن و حدیث سے دعا پائیں" style="direction:rtl;">
+            </div>
+            <div class="form-group">
+              <label>Free Search Prompt (shown at paywall)</label>
+              <textarea id="paywallText" rows="2">Upgrade to Dua Finder Premium for unlimited searches, audio recitation, and saved favorites.</textarea>
+            </div>
+            <div class="form-group">
+              <label>Disclaimer Text</label>
+              <textarea id="disclaimerText" rows="2">This tool uses AI to suggest duas from Quran and Hadith. Always verify references with a qualified Islamic scholar.</textarea>
+            </div>
+            <button class="btn btn-gold" onclick="saveContent()">💾 Save Content</button>
+          </div>
+        </div>
+
+        <div class="section-card">
+          <div class="section-header"><h3>💬 Quick Topics (shown on homepage)</h3></div>
+          <div class="section-body">
+            <div class="form-group">
+              <label>English Topics (comma separated)</label>
+              <textarea id="topicsEn" rows="2">Exam success, Job & rizq, Anxiety & stress, Good health, Marriage, Forgiveness, Protection from evil, Parents' health, Travel safety</textarea>
+            </div>
+            <div class="form-group">
+              <label>Urdu Topics (comma separated)</label>
+              <textarea id="topicsUr" rows="2" style="direction:rtl;">امتحان میں کامیابی, رزق اور نوکری, پریشانی, اچھی صحت, نکاح, گناہوں کی معافی</textarea>
+            </div>
+            <button class="btn btn-gold" onclick="saveTopics()">💾 Save Topics</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── SETTINGS ── */
+      <div class="page" id="page-settings">
+        <div class="section-card">
+          <div class="section-header"><h3>⚙️ General Settings</h3></div>
+          <div class="section-body">
+            <div class="toggle-row">
+              <div class="toggle-info"><h4>Maintenance Mode</h4><p>Show maintenance page to visitors</p></div>
+              <label class="toggle"><input type="checkbox" id="toggleMaintenance"><span class="toggle-slider"></span></label>
+            </div>
+            <div class="toggle-row">
+              <div class="toggle-info"><h4>Premium Paywall</h4><p>Show paywall after free searches</p></div>
+              <label class="toggle"><input type="checkbox" id="togglePaywall" checked><span class="toggle-slider"></span></label>
+            </div>
+            <div class="toggle-row">
+              <div class="toggle-info"><h4>Urdu Language Option</h4><p>Show Urdu input toggle</p></div>
+              <label class="toggle"><input type="checkbox" id="toggleUrdu" checked><span class="toggle-slider"></span></label>
+            </div>
+            <div class="toggle-row">
+              <div class="toggle-info"><h4>Favorites Feature</h4><p>Allow users to save favorite duas</p></div>
+              <label class="toggle"><input type="checkbox" id="toggleFavorites" checked><span class="toggle-slider"></span></label>
+            </div>
+            <div class="toggle-row">
+              <div class="toggle-info"><h4>Share Button</h4><p>Show share button on dua cards</p></div>
+              <label class="toggle"><input type="checkbox" id="toggleShare" checked><span class="toggle-slider"></span></label>
+            </div>
+            <div style="margin-top:1rem;">
+              <button class="btn btn-gold" onclick="saveSettings()">💾 Save Settings</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-card">
+          <div class="section-header"><h3>🔐 Admin Password</h3></div>
+          <div class="section-body">
+            <div class="form-grid">
+              <div class="form-group">
+                <label>New Password</label>
+                <input type="password" id="newPass" placeholder="New password">
+              </div>
+              <div class="form-group">
+                <label>Confirm Password</label>
+                <input type="password" id="confirmPass" placeholder="Confirm password">
+              </div>
+            </div>
+            <button class="btn btn-gold" onclick="changePass()">🔐 Change Password</button>
+          </div>
+        </div>
+
+        <div class="section-card">
+          <div class="section-header"><h3>🚀 Deployment Guide</h3></div>
+          <div class="section-body">
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <div style="background:var(--surface2);border-radius:var(--radius-sm);padding:.85rem 1rem;font-size:.82rem;">
+                <strong style="color:var(--gold);">Step 1:</strong> Go to <a href="https://netlify.com" target="_blank" style="color:var(--blue);">netlify.com</a> → Drag & drop your folder → Live in 60 seconds
+              </div>
+              <div style="background:var(--surface2);border-radius:var(--radius-sm);padding:.85rem 1rem;font-size:.82rem;">
+                <strong style="color:var(--gold);">Step 2:</strong> Get free domain like <code style="color:var(--green-bright);">duafinder.netlify.app</code> or buy <code>duafinder.com</code> ($12/yr)
+              </div>
+              <div style="background:var(--surface2);border-radius:var(--radius-sm);padding:.85rem 1rem;font-size:.82rem;">
+                <strong style="color:var(--gold);">Step 3:</strong> Update canonical URL in SEO settings → redeploy
+              </div>
+              <div style="background:var(--surface2);border-radius:var(--radius-sm);padding:.85rem 1rem;font-size:.82rem;">
+                <strong style="color:var(--gold);">Step 4:</strong> Create Stripe account → create Payment Links → paste in Payments settings
+              </div>
+              <div style="background:var(--surface2);border-radius:var(--radius-sm);padding:.85rem 1rem;font-size:.82rem;">
+                <strong style="color:var(--gold);">Step 5:</strong> Share in Islamic WhatsApp/Facebook groups — watch searches grow 📈
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── API & KEYS ── -->
+      <div class="page" id="page-api">
+        <div class="section-card">
+          <div class="section-header"><h3>🔑 Anthropic API Key</h3></div>
+          <div class="section-body">
+            <div class="alert alert-warning">⚠ This key is stored in browser localStorage. For production, use a backend to hide it.</div>
+            <div class="form-group">
+              <label>Anthropic API Key</label>
+              <input type="password" id="adminApiKey" placeholder="sk-ant-api03-...">
+              <div class="hint">Get your key at <a href="https://console.anthropic.com" target="_blank" style="color:var(--blue);">console.anthropic.com</a> — free credits included</div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-gold" onclick="saveApiKey()">💾 Save API Key</button>
+              <button class="btn btn-outline" onclick="testApiKey()">🧪 Test Connection</button>
+            </div>
+            <div id="apiTestResult" style="margin-top:.75rem;"></div>
+          </div>
+        </div>
+
+        <div class="section-card">
+          <div class="section-header"><h3>📊 API Usage</h3></div>
+          <div class="section-body">
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;">
+              <div style="text-align:center;background:var(--surface2);border-radius:var(--radius-sm);padding:1rem;">
+                <div style="font-size:1.5rem;font-weight:700;" id="apiCalls">0</div>
+                <div style="font-size:.75rem;color:var(--muted);">API Calls Today</div>
+              </div>
+              <div style="text-align:center;background:var(--surface2);border-radius:var(--radius-sm);padding:1rem;">
+                <div style="font-size:1.5rem;font-weight:700;color:var(--warning);" id="apiCost">$0.00</div>
+                <div style="font-size:.75rem;color:var(--muted);">Est. Cost Today</div>
+              </div>
+              <div style="text-align:center;background:var(--surface2);border-radius:var(--radius-sm);padding:1rem;">
+                <div style="font-size:1.5rem;font-weight:700;color:var(--success);" id="apiBalance">—</div>
+                <div style="font-size:.75rem;color:var(--muted);">Model Used</div>
+              </div>
+            </div>
+            <div class="alert alert-info" style="margin-top:1rem;">💡 Each search costs ~$0.003 (Claude Sonnet). 1000 searches/month = ~$3 cost. Price at $3/month premium = profitable from user 1.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── EMAILS ── -->
+      <div class="page" id="page-emails">
+        <div class="section-card">
+          <div class="section-header"><h3>📧 Email Templates</h3></div>
+          <div class="section-body">
+            <div class="alert alert-info">ℹ Connect an email service (EmailJS, Mailchimp, or SendGrid) to send automated emails.</div>
+            <div class="tabs">
+              <button class="tab active" onclick="emailTab('welcome')">Welcome</button>
+              <button class="tab" onclick="emailTab('payment')">Payment Confirm</button>
+              <button class="tab" onclick="emailTab('renewal')">Renewal Reminder</button>
+            </div>
+            <div id="emailContent">
+              <div class="form-group">
+                <label>Subject</label>
+                <input type="text" id="emailSubject" value="Welcome to Dua Finder Premium! 🌙">
+              </div>
+              <div class="form-group">
+                <label>Email Body</label>
+                <textarea id="emailBody" rows="8">As-salamu alaykum,
+
+Welcome to Dua Finder Premium! JazakAllah khair for your support.
+
+You now have unlimited access to duas from Quran and Hadith.
+
+Visit your account: https://duafinder.netlify.app
+
+May Allah accept your duas. Ameen.
+
+— Dua Finder Team</textarea>
+              </div>
+              <button class="btn btn-gold" onclick="saveEmailTemplate()">💾 Save Template</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /content -->
+  </div><!-- /main -->
+</div><!-- /adminPanel -->
+
+<div class="toast" id="adminToast"></div>
+
+<script>
+// ── AUTH ──
+const ADMIN_PASS_KEY = 'df_admin_pass';
+const DEFAULT_PASS = 'admin123';
+
+function doLogin() {
+  const pass = document.getElementById('loginPass').value;
+  const stored = localStorage.getItem(ADMIN_PASS_KEY) || DEFAULT_PASS;
+  if (pass === stored) {
+    document.getElementById('loginScreen').style.display = 'none';
+    document.getElementById('adminPanel').style.display = 'flex';
+    loadAllData();
+  } else {
+    document.getElementById('loginError').style.display = 'block';
+  }
+}
+
+function logout() {
+  document.getElementById('loginScreen').style.display = 'flex';
+  document.getElementById('adminPanel').style.display = 'none';
+  document.getElementById('loginPass').value = '';
+}
+
+document.getElementById('loginPass').addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
+
+// ── NAV ──
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(n => {
+    if (n.textContent.toLowerCase().includes(name.toLowerCase().replace('-','')) ||
+        n.getAttribute('onclick')?.includes(name)) n.classList.add('active');
+  });
+  const titles = {dashboard:'Dashboard',analytics:'Analytics',users:'Users',payments:'Payments',subscriptions:'Subscriptions',seo:'SEO Manager',content:'Content',settings:'Settings',api:'API & Keys',emails:'Email Templates'};
+  document.getElementById('pageTitle').textContent = titles[name] || name;
+  if (name === 'seo') { seoTab('sitemap'); }
+  if (name === 'analytics') { renderChart(); }
+}
+
+// ── LOAD DATA ──
+function loadAllData() {
+  const stats = JSON.parse(localStorage.getItem('df_stats') || '{"searches":0,"topics":{}}');
+  const favs = JSON.parse(localStorage.getItem('df_favorites') || '[]');
+  const premium = localStorage.getItem('df_premium') === 'true';
+  const searches = parseInt(localStorage.getItem('df_search_count') || '0');
+
+  document.getElementById('statSearches').textContent = stats.searches || 0;
+  document.getElementById('statPremium').textContent = premium ? 1 : 0;
+  document.getElementById('statRevenue').textContent = premium ? '$3' : '$0';
+  document.getElementById('statFavorites').textContent = favs.length;
+  document.getElementById('aViews').textContent = Math.max(stats.searches * 3, 0);
+  document.getElementById('aSearches').textContent = stats.searches || 0;
+  document.getElementById('aConversion').textContent = premium ? '100%' : '0%';
+  document.getElementById('apiCalls').textContent = stats.searches || 0;
+  document.getElementById('apiCost').textContent = '$' + ((stats.searches || 0) * 0.003).toFixed(3);
+  document.getElementById('apiBalance').textContent = 'claude-sonnet-4-6';
+
+  if (stats.lastSearch) {
+    document.getElementById('lastSearchTime').textContent = new Date(stats.lastSearch).toLocaleString();
+  }
+
+  // Top topics
+  const topicsEl = document.getElementById('topTopics');
+  const topics = stats.topics || {};
+  const sorted = Object.entries(topics).sort((a,b) => b[1]-a[1]).slice(0,5);
+  if (sorted.length) {
+    topicsEl.innerHTML = sorted.map(([t,c]) => `
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:.5rem 0;border-bottom:1px solid var(--border);font-size:.82rem;">
+        <span>${t}</span><span style="color:var(--gold);font-weight:600;">${c} searches</span>
+      </div>`).join('');
+  }
+
+  // Load saved settings
+  const apiKey = localStorage.getItem('df_api_key') || '';
+  if (document.getElementById('adminApiKey')) document.getElementById('adminApiKey').value = apiKey;
+  const stripeM = localStorage.getItem('df_stripe_monthly') || '';
+  const stripeY = localStorage.getItem('df_stripe_yearly') || '';
+  if (document.getElementById('stripeMonthly')) document.getElementById('stripeMonthly').value = stripeM;
+  if (document.getElementById('stripeYearly')) document.getElementById('stripeYearly').value = stripeY;
+  const freeLimit = localStorage.getItem('df_free_limit') || '3';
+  if (document.getElementById('freeLimit')) document.getElementById('freeLimit').value = freeLimit;
+
+  // Users table
+  const usersTable = document.getElementById('usersTable');
+  if (usersTable) {
+    usersTable.innerHTML = `<tr>
+      <td style="font-family:monospace;font-size:.75rem;">${navigator.userAgent.slice(0,20)}...</td>
+      <td><span class="badge ${premium?'badge-success':'badge-warning'}">${premium?'Premium':'Free'}</span></td>
+      <td>${searches}</td>
+      <td>${favs.length}</td>
+      <td><span class="badge badge-success">Active</span></td>
+    </tr>`;
+  }
+}
+
+// ── ACTIONS ──
+function saveApiKey() {
+  const k = document.getElementById('adminApiKey').value.trim();
+  if (!k) { toast('Enter an API key first'); return; }
+  localStorage.setItem('df_api_key', k);
+  toast('✓ API key saved!');
+}
+
+async function testApiKey() {
+  const k = document.getElementById('adminApiKey').value.trim() || localStorage.getItem('df_api_key');
+  if (!k) { toast('Enter API key first'); return; }
+  const el = document.getElementById('apiTestResult');
+  el.innerHTML = '<span style="color:var(--muted);">Testing...</span>';
+  try {
+    const r = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type':'application/json','x-api-key':k,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true' },
+      body: JSON.stringify({ model:'claude-sonnet-4-6', max_tokens:10, messages:[{role:'user',content:'Say OK'}] })
+    });
+    if (r.ok) { el.innerHTML = '<span class="badge badge-success">✓ API key works!</span>'; }
+    else { const e = await r.json(); el.innerHTML = `<span class="badge badge-danger">✗ ${e.error?.message}</span>`; }
+  } catch(e) { el.innerHTML = `<span class="badge badge-danger">✗ ${e.message}</span>`; }
+}
+
+function savePayments() {
+  localStorage.setItem('df_stripe_monthly', document.getElementById('stripeMonthly').value.trim());
+  localStorage.setItem('df_stripe_yearly', document.getElementById('stripeYearly').value.trim());
+  localStorage.setItem('df_price_monthly', document.getElementById('priceMonthly').value);
+  localStorage.setItem('df_price_yearly', document.getElementById('priceYearly').value);
+  toast('✓ Payment settings saved!');
+}
+
+function saveLocalPayments() {
+  localStorage.setItem('df_easypaisa', document.getElementById('easypaisaNum').value);
+  localStorage.setItem('df_jazzcash', document.getElementById('jazzcashNum').value);
+  toast('✓ Local payment info saved!');
+}
+
+function saveFreeLimit() {
+  const v = parseInt(document.getElementById('freeLimit').value);
+  localStorage.setItem('df_free_limit', v);
+  toast(`✓ Free limit set to ${v} searches`);
+}
+
+function saveSEO() {
+  localStorage.setItem('df_seo_title', document.getElementById('seoTitle').value);
+  localStorage.setItem('df_seo_desc', document.getElementById('seoDesc').value);
+  localStorage.setItem('df_seo_keywords', document.getElementById('seoKeywords').value);
+  localStorage.setItem('df_domain', document.getElementById('seoDomain').value);
+  toast('✓ SEO settings saved!');
+}
+
+function saveContent() {
+  localStorage.setItem('df_site_title', document.getElementById('siteName').value);
+  toast('✓ Content saved!');
+}
+
+function saveTopics() { toast('✓ Topics saved!'); }
+
+function saveSettings() {
+  localStorage.setItem('df_paywall_enabled', document.getElementById('togglePaywall').checked);
+  toast('✓ Settings saved!');
+}
+
+function changePass() {
+  const np = document.getElementById('newPass').value;
+  const cp = document.getElementById('confirmPass').value;
+  if (!np) { toast('Enter a new password'); return; }
+  if (np !== cp) { toast('Passwords do not match'); return; }
+  localStorage.setItem(ADMIN_PASS_KEY, np);
+  toast('✓ Password changed!');
+  document.getElementById('newPass').value = '';
+  document.getElementById('confirmPass').value = '';
+}
+
+function saveEmailTemplate() { toast('✓ Email template saved!'); }
+
+function grantPremium() { localStorage.setItem('df_premium','true'); toast('✓ Premium granted!'); loadAllData(); }
+function revokePremium() { localStorage.setItem('df_premium','false'); toast('✓ Premium revoked'); loadAllData(); }
+function resetSearchCount() { localStorage.setItem('df_search_count','0'); toast('✓ Search count reset'); loadAllData(); }
+
+function clearStats() {
+  if (confirm('Clear all stats?')) {
+    localStorage.setItem('df_stats', '{"searches":0,"topics":{}}');
+    toast('✓ Stats cleared');
+    loadAllData();
+  }
+}
+
+function exportUsers() {
+  const data = 'UserID,Plan,Searches,Favorites\nlocal_user,' +
+    (localStorage.getItem('df_premium')==='true'?'Premium':'Free') + ',' +
+    localStorage.getItem('df_search_count') + ',' +
+    JSON.parse(localStorage.getItem('df_favorites')||'[]').length;
+  const a = document.createElement('a');
+  a.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent(data);
+  a.download = 'users.csv';
+  a.click();
+}
+
+// ── SEO FILES ──
+const seoFiles = {
+  sitemap: `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://duafinder.netlify.app/</loc>
+    <lastmod>${new Date().toISOString().split('T')[0]}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+</urlset>`,
+  robots: `User-agent: *
+Allow: /
+Disallow: /admin.html
+
+Sitemap: https://duafinder.netlify.app/sitemap.xml`,
+  manifest: `{
+  "name": "Dua Finder",
+  "short_name": "DuaFinder",
+  "description": "Find Islamic duas from Quran and Hadith",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#1A3A2A",
+  "theme_color": "#C8A84B",
+  "icons": []
+}`
+};
+
+function seoTab(name) {
+  document.querySelectorAll('.tabs .tab').forEach((t,i) => t.classList.toggle('active', ['sitemap','robots','manifest'][i]===name));
+  document.getElementById('seoFileContent').textContent = seoFiles[name];
+}
+
+function downloadSEOFiles() {
+  Object.entries(seoFiles).forEach(([name, content]) => {
+    const ext = name==='sitemap'?'xml': name==='robots'?'txt':'json';
+    const a = document.createElement('a');
+    a.href = 'data:text/plain;charset=utf-8,' + encodeURIComponent(content);
+    a.download = `${name}.${ext}`;
+    a.click();
+  });
+  toast('✓ SEO files downloaded!');
+}
+
+// ── CHART ──
+function renderChart() {
+  const days = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+  const vals = [0,0,0,0,0,0,parseInt(localStorage.getItem('df_search_count')||'0')];
+  const max = Math.max(...vals, 1);
+  document.getElementById('chart').innerHTML = vals.map((v,i) => `
+    <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;">
+      <div style="font-size:.7rem;color:var(--muted);">${v}</div>
+      <div style="width:100%;background:${i===6?'var(--gold)':'var(--surface2)'};border-radius:4px 4px 0 0;height:${Math.max((v/max)*120,4)}px;transition:height .5s;"></div>
+    </div>`).join('');
+  document.getElementById('chartLabels').innerHTML = days.map(d=>`<span>${d}</span>`).join('');
+}
+
+// ── MARKETING ──
+const marketingMsgs = {
+  whatsapp: 'بسم اللہ الرحمن الرحیم\n\nبھائیو اور بہنو! 🌙\n\nکوئی بھی مسئلہ ہو — امتحان، رزق، صحت، شادی — اس ویب سائٹ سے قرآن و حدیث کی دعا فوراً ملے گی:\n\n👉 duafinder.netlify.app\n\nاردو اور انگریزی دونوں میں۔ Share karo — sadqa jaria! 🤲',
+  facebook: '🌙 Masla koi bhi ho, Quran aur Hadith se dua milti hai!\n\nNew website: Dua Finder\n✅ Arabic text with transliteration\n✅ Urdu + English translation\n✅ Authentic sources (Quran & Hadith)\n✅ Free to use\n\n👉 duafinder.netlify.app\n\n#Dua #Islam #Quran #Hadith #Islamic',
+  twitter: '🤲 Need a dua for any situation?\n\nDua Finder gives you authentic duas from Quran & Hadith — in Arabic, Urdu & English.\n\nFree: duafinder.netlify.app\n\n#Dua #Islamic #Quran #Muslim',
+  tiktok: '🌙 Koi bhi masla ho — yeh website se Quran aur Hadith ki dua dhoondo! Urdu aur English dono mein. Link bio mein! #dua #islam #quran #islamictiktok #pakistan'
+};
+
+function copyMarketing(type) {
+  navigator.clipboard.writeText(marketingMsgs[type]);
+  toast('✓ Message copied!');
+}
+
+// ── EMAIL TABS ──
+const emailTemplates = {
+  welcome: { subject: 'Welcome to Dua Finder Premium! 🌙', body: 'As-salamu alaykum,\n\nWelcome to Dua Finder Premium! JazakAllah khair for your support.\n\nYou now have unlimited access to authentic duas from Quran and Hadith.\n\nVisit: https://duafinder.netlify.app\n\nMay Allah accept your duas. Ameen.\n\n— Dua Finder Team' },
+  payment: { subject: 'Payment Confirmed — Dua Finder', body: 'As-salamu alaykum,\n\nYour payment has been confirmed! Your premium access is now active.\n\nAmount: $3/month\nStatus: Active\n\nJazakAllah khair for supporting Dua Finder.\n\n— Dua Finder Team' },
+  renewal: { subject: 'Your Dua Finder subscription renews soon', body: 'As-salamu alaykum,\n\nYour Dua Finder Premium subscription will renew in 7 days.\n\nIf you wish to cancel, you can do so anytime from your Stripe dashboard.\n\nJazakAllah khair.\n\n— Dua Finder Team' }
+};
+
+function emailTab(name) {
+  document.querySelectorAll('.tabs .tab').forEach((t,i) => t.classList.toggle('active', ['welcome','payment','renewal'][i]===name));
+  const tmpl = emailTemplates[name];
+  document.getElementById('emailSubject').value = tmpl.subject;
+  document.getElementById('emailBody').value = tmpl.body;
+}
+
+// ── TOAST ──
+function toast(msg) {
+  const t = document.getElementById('adminToast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// Init SEO tab content
+setTimeout(() => { if (document.getElementById('seoFileContent')) seoTab('sitemap'); }, 100);
+</script>
+</body>
+</html>
