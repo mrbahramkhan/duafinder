@@ -468,80 +468,297 @@ body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-ser
 
       <!-- ── PAYMENTS ── -->
       <div class="page" id="page-payments">
-        <div class="alert alert-info">💳 Connect Stripe to start accepting payments. Setup takes 5 minutes.</div>
 
+        <!-- REVENUE OVERVIEW -->
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:1.25rem;">
+          <div class="stat-card"><div class="stat-icon">💰</div><div class="stat-val" id="revTotal">$0</div><div class="stat-label">Total Earned</div></div>
+          <div class="stat-card"><div class="stat-icon">📅</div><div class="stat-val" id="revMonthly">$0</div><div class="stat-label">Monthly MRR</div></div>
+          <div class="stat-card"><div class="stat-icon">👥</div><div class="stat-val" id="revPremUsers">0</div><div class="stat-label">Paying Users</div></div>
+          <div class="stat-card"><div class="stat-icon">📈</div><div class="stat-val" id="revConversion">0%</div><div class="stat-label">Conversion Rate</div></div>
+        </div>
+
+        <!-- PAYMENT METHOD TABS -->
         <div class="section-card">
-          <div class="section-header"><h3>💳 Stripe Payment Setup</h3></div>
+          <div class="section-header">
+            <h3>💳 Payment Gateway Configuration</h3>
+            <div style="display:flex;gap:6px;">
+              <button class="btn btn-outline btn-sm" id="tabStripeBtn" onclick="payTab('stripe')" style="color:var(--gold);border-color:var(--gold);">💳 Stripe</button>
+              <button class="btn btn-outline btn-sm" id="tabEPBtn" onclick="payTab('ep')">🟢 EasyPaisa</button>
+              <button class="btn btn-outline btn-sm" id="tabJCBtn" onclick="payTab('jc')">🔴 JazzCash</button>
+            </div>
+          </div>
           <div class="section-body">
-            <div class="form-grid">
-              <div class="form-group">
-                <label>Stripe Monthly Plan Link</label>
-                <input type="text" id="stripeMonthly" placeholder="https://buy.stripe.com/your_monthly_link">
-                <div class="hint">Create at dashboard.stripe.com → Payment Links → Monthly $3</div>
+
+            <!-- ══ STRIPE ══ -->
+            <div id="tabStripe">
+              <div class="alert alert-info" style="margin-bottom:1rem;">
+                💡 Stripe se international payments lo (Visa, Mastercard, PayPal). Pakistan mein <strong>Payoneer</strong> account se connect karo paise receive karne ke liye.
               </div>
-              <div class="form-group">
-                <label>Stripe Yearly Plan Link</label>
-                <input type="text" id="stripeYearly" placeholder="https://buy.stripe.com/your_yearly_link">
-                <div class="hint">Create at dashboard.stripe.com → Payment Links → Yearly $25</div>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label>Stripe Publishable Key</label>
+                  <input type="text" id="stripePubKey" placeholder="pk_live_xxxxxxxxxxxxx">
+                  <div class="hint">dashboard.stripe.com → Developers → API Keys → Publishable key</div>
+                </div>
+                <div class="form-group">
+                  <label>Stripe Secret Key</label>
+                  <input type="password" id="stripeSecretKey" placeholder="sk_live_xxxxxxxxxxxxx">
+                  <div class="hint">⚠ Secret key — kisi ko mat dikhao. Backend mein use hoti hai.</div>
+                </div>
+                <div class="form-group">
+                  <label>Webhook Secret</label>
+                  <input type="password" id="stripeWebhook" placeholder="whsec_xxxxxxxxxxxxx">
+                  <div class="hint">dashboard.stripe.com → Webhooks → Add endpoint → Copy secret</div>
+                </div>
+                <div class="form-group">
+                  <label>Webhook Endpoint URL</label>
+                  <input type="text" id="stripeWebhookUrl" placeholder="https://yoursite.com/webhook">
+                  <div class="hint">Payment confirm karne ke liye backend URL (Cloudflare Worker etc)</div>
+                </div>
               </div>
-              <div class="form-group">
-                <label>Monthly Price (USD)</label>
-                <input type="number" id="priceMonthly" value="3" min="1">
+              <div style="background:var(--surface2);border-radius:var(--radius-sm);padding:1rem;margin-bottom:1rem;">
+                <div style="font-size:.78rem;font-weight:600;color:var(--gold);margin-bottom:.65rem;">📦 Payment Links (No-code option — easiest)</div>
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label>Monthly Plan Link ($3/mo)</label>
+                    <input type="text" id="stripeMonthly" placeholder="https://buy.stripe.com/xxxxx">
+                    <div class="hint">Stripe Dashboard → Payment Links → Create → $3 monthly</div>
+                  </div>
+                  <div class="form-group">
+                    <label>Yearly Plan Link ($25/yr)</label>
+                    <input type="text" id="stripeYearly" placeholder="https://buy.stripe.com/xxxxx">
+                    <div class="hint">Stripe Dashboard → Payment Links → Create → $25 yearly</div>
+                  </div>
+                  <div class="form-group">
+                    <label>Monthly Price (USD)</label>
+                    <input type="number" id="priceMonthly" value="3" min="1">
+                  </div>
+                  <div class="form-group">
+                    <label>Yearly Price (USD)</label>
+                    <input type="number" id="priceYearly" value="25" min="1">
+                  </div>
+                </div>
               </div>
-              <div class="form-group">
-                <label>Yearly Price (USD)</label>
-                <input type="number" id="priceYearly" value="25" min="1">
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="btn btn-gold" onclick="saveStripe()">💾 Save Stripe Config</button>
+                <button class="btn btn-outline" onclick="testStripe()">🧪 Test Connection</button>
+                <a href="https://dashboard.stripe.com" target="_blank" class="btn btn-outline">↗ Open Stripe Dashboard</a>
+              </div>
+              <div id="stripeTestResult" style="margin-top:.75rem;font-size:.82rem;"></div>
+
+              <div style="margin-top:1.25rem;background:var(--surface2);border-radius:var(--radius-sm);padding:1rem;">
+                <div style="font-size:.78rem;font-weight:600;color:var(--text);margin-bottom:.65rem;">🚀 Stripe Setup Guide (Pakistan)</div>
+                <div style="font-size:.75rem;color:var(--muted);line-height:1.9;">
+                  <strong style="color:var(--gold);">Step 1:</strong> stripe.com par account banao (free)<br>
+                  <strong style="color:var(--gold);">Step 2:</strong> Payoneer account banao → payoneer.com (free, Pakistan mein available)<br>
+                  <strong style="color:var(--gold);">Step 3:</strong> Stripe → Settings → Payouts → Add bank account → Payoneer virtual US bank details daalo<br>
+                  <strong style="color:var(--gold);">Step 4:</strong> Payment Links banao → links upar paste karo<br>
+                  <strong style="color:var(--gold);">Step 5:</strong> Payoneer se Pakistan bank mein transfer karo (fee: ~2%)
+                </div>
               </div>
             </div>
-            <button class="btn btn-gold" onclick="savePayments()">💾 Save Payment Settings</button>
+
+            <!-- ══ EASYPAISA ══ -->
+            <div id="tabEP" style="display:none;">
+              <div class="alert alert-info" style="margin-bottom:1rem;">
+                🟢 EasyPaisa se Pakistani users directly payment kar sakte hain. <strong>EasyPaisa Business API</strong> use karo automatic verification ke liye.
+              </div>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label>EasyPaisa Account Number</label>
+                  <input type="text" id="epNumber" placeholder="03XX-XXXXXXX">
+                  <div class="hint">Tumhara EasyPaisa mobile number</div>
+                </div>
+                <div class="form-group">
+                  <label>Account Holder Name</label>
+                  <input type="text" id="epName" placeholder="Muhammad Ali">
+                </div>
+                <div class="form-group">
+                  <label>EasyPaisa Store ID (Business API)</label>
+                  <input type="text" id="epStoreId" placeholder="12345">
+                  <div class="hint">easypaisa.com.pk/business → Register → Store ID milega</div>
+                </div>
+                <div class="form-group">
+                  <label>EasyPaisa Hash Key (Business API)</label>
+                  <input type="password" id="epHashKey" placeholder="xxxxxxxxxxxxxxxx">
+                  <div class="hint">Business portal se milti hai — secret rakho</div>
+                </div>
+                <div class="form-group">
+                  <label>Monthly Price (PKR)</label>
+                  <input type="number" id="epPriceMonthly" placeholder="850" min="1">
+                  <div class="hint">~$3 ≈ Rs. 850 (current rate)</div>
+                </div>
+                <div class="form-group">
+                  <label>Yearly Price (PKR)</label>
+                  <input type="number" id="epPriceYearly" placeholder="7000" min="1">
+                  <div class="hint">~$25 ≈ Rs. 7,000 (current rate)</div>
+                </div>
+                <div class="form-group">
+                  <label>Payment Confirmation Message</label>
+                  <textarea id="epConfirmMsg" rows="2" placeholder="Payment receive hone par user ko yeh message bhejo...">آپ کی ادائیگی موصول ہو گئی۔ Premium access activate ہو گیا ہے۔ JazakAllah Khair! 🤲</textarea>
+                </div>
+                <div class="form-group">
+                  <label>Auto-verify via WhatsApp Bot</label>
+                  <input type="text" id="epWhatsapp" placeholder="03XX-XXXXXXX (business WhatsApp)">
+                  <div class="hint">User screenshot bhejega — manually verify karo</div>
+                </div>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="btn btn-green" onclick="saveEasypaisa()">💾 Save EasyPaisa Config</button>
+                <a href="https://www.easypaisa.com.pk/business/" target="_blank" class="btn btn-outline">↗ EasyPaisa Business Portal</a>
+              </div>
+
+              <div style="margin-top:1.25rem;background:var(--surface2);border-radius:var(--radius-sm);padding:1rem;">
+                <div style="font-size:.78rem;font-weight:600;color:var(--gold);margin-bottom:.65rem;">⚡ EasyPaisa Payment Flow</div>
+                <div style="font-size:.75rem;color:var(--muted);line-height:1.9;">
+                  <strong style="color:#2ECC71;">Option A — Manual (Abhi karo, free):</strong><br>
+                  User → Send to Paymentkhana number → screenshot WhatsApp par → Tum verify karo → Admin panel mein premium grant karo<br><br>
+                  <strong style="color:#2ECC71;">Option B — Business API (Automatic):</strong><br>
+                  easypaisa.com.pk/business par register karo → Store ID + Hash Key milegi → Payment auto-verify hogi<br><br>
+                  <strong style="color:#2ECC71;">Option C — Paymentkhana (Easiest API):</strong><br>
+                  paymentkhana.com → Free account → EasyPaisa + JazzCash dono integrate → Simple API
+                </div>
+              </div>
+            </div>
+
+            <!-- ══ JAZZCASH ══ -->
+            <div id="tabJC" style="display:none;">
+              <div class="alert alert-info" style="margin-bottom:1rem;">
+                🔴 JazzCash se Pakistani users payment kar sakte hain. <strong>JazzCash MIGS API</strong> ya simple manual flow use karo.
+              </div>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label>JazzCash Mobile Number</label>
+                  <input type="text" id="jcNumber" placeholder="03XX-XXXXXXX">
+                  <div class="hint">Tumhara JazzCash number</div>
+                </div>
+                <div class="form-group">
+                  <label>Account Holder Name</label>
+                  <input type="text" id="jcName" placeholder="Muhammad Ali">
+                </div>
+                <div class="form-group">
+                  <label>JazzCash Merchant ID</label>
+                  <input type="text" id="jcMerchantId" placeholder="MC12345">
+                  <div class="hint">jazzcash.com.pk → Merchant Portal → Merchant ID</div>
+                </div>
+                <div class="form-group">
+                  <label>JazzCash Password (API)</label>
+                  <input type="password" id="jcPassword" placeholder="API Password">
+                  <div class="hint">Merchant portal se milta hai</div>
+                </div>
+                <div class="form-group">
+                  <label>Integrity Salt (Hash Key)</label>
+                  <input type="password" id="jcSalt" placeholder="xxxxxxxxxxxxxxxx">
+                  <div class="hint">jazzcash.com.pk → Merchant → Integrity Salt</div>
+                </div>
+                <div class="form-group">
+                  <label>Return URL (Payment callback)</label>
+                  <input type="text" id="jcReturnUrl" placeholder="https://yoursite.com/payment-complete">
+                  <div class="hint">Payment ke baad user yahan redirect hoga</div>
+                </div>
+                <div class="form-group">
+                  <label>Monthly Price (PKR)</label>
+                  <input type="number" id="jcPriceMonthly" placeholder="850" min="1">
+                </div>
+                <div class="form-group">
+                  <label>Yearly Price (PKR)</label>
+                  <input type="number" id="jcPriceYearly" placeholder="7000" min="1">
+                </div>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="btn btn-danger" onclick="saveJazzcash()">💾 Save JazzCash Config</button>
+                <a href="https://sandbox.jazzcash.com.pk" target="_blank" class="btn btn-outline">↗ JazzCash Sandbox</a>
+                <a href="https://jazzcash.com.pk/corporate/merchant-services/" target="_blank" class="btn btn-outline">↗ Merchant Portal</a>
+              </div>
+
+              <div style="margin-top:1.25rem;background:var(--surface2);border-radius:var(--radius-sm);padding:1rem;">
+                <div style="font-size:.78rem;font-weight:600;color:var(--gold);margin-bottom:.65rem;">⚡ JazzCash Payment Flow</div>
+                <div style="font-size:.75rem;color:var(--muted);line-height:1.9;">
+                  <strong style="color:#E74C3C;">Option A — Manual (Abhi karo):</strong><br>
+                  User → JazzCash send money → 03XX-XXXXXXX → Screenshot WhatsApp par bheje → Tum verify karo<br><br>
+                  <strong style="color:#E74C3C;">Option B — MIGS API:</strong><br>
+                  jazzcash.com.pk/corporate → Merchant apply karo → 2-3 din mein credentials milenge → Full auto payments<br><br>
+                  <strong style="color:#E74C3C;">Option C — Paymentkhana (Recommended):</strong><br>
+                  <a href="https://paymentkhana.com" target="_blank" style="color:var(--blue);">paymentkhana.com</a> → Ek API se EasyPaisa + JazzCash + Card dono integrate
+                </div>
+              </div>
+            </div>
+
           </div>
         </div>
 
+        <!-- PAYMENTKHANA INTEGRATION -->
         <div class="section-card">
-          <div class="section-header"><h3>🪙 Alternative: EasyPaisa / JazzCash</h3></div>
+          <div class="section-header">
+            <h3>🇵🇰 Paymentkhana — EasyPaisa + JazzCash + Cards (Recommended)</h3>
+            <span class="badge badge-success">Best for Pakistan</span>
+          </div>
           <div class="section-body">
-            <div class="alert alert-warning">For Pakistani users, add your EasyPaisa/JazzCash number for manual verification.</div>
+            <div class="alert alert-success" style="margin-bottom:1rem;">
+              ✓ <strong>Paymentkhana</strong> ek API se EasyPaisa, JazzCash, aur Credit/Debit cards accept karta hai. Pakistan ka sabse easy payment gateway.
+            </div>
             <div class="form-grid">
               <div class="form-group">
-                <label>EasyPaisa Number</label>
-                <input type="text" id="easypaisaNum" placeholder="03XX-XXXXXXX">
+                <label>Paymentkhana Merchant Key</label>
+                <input type="text" id="pkMerchantKey" placeholder="pk_live_xxxxxxxxxxxxxxxx">
+                <div class="hint"><a href="https://paymentkhana.com" target="_blank" style="color:var(--blue);">paymentkhana.com</a> → Register → Dashboard → API Keys</div>
               </div>
               <div class="form-group">
-                <label>JazzCash Number</label>
-                <input type="text" id="jazzcashNum" placeholder="03XX-XXXXXXX">
+                <label>Paymentkhana Secret</label>
+                <input type="password" id="pkSecret" placeholder="sk_live_xxxxxxxxxxxxxxxx">
               </div>
               <div class="form-group">
-                <label>Account Name</label>
-                <input type="text" id="accountName" placeholder="Your Name">
+                <label>Success Redirect URL</label>
+                <input type="text" id="pkSuccessUrl" placeholder="https://yoursite.com?success=1">
+                <div class="hint">Payment ke baad user yahan jaega aur premium activate hoga</div>
               </div>
               <div class="form-group">
-                <label>Manual Verification Email</label>
+                <label>Failure Redirect URL</label>
+                <input type="text" id="pkFailUrl" placeholder="https://yoursite.com?failed=1">
+              </div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-green" onclick="savePaymentkhana()">💾 Save Paymentkhana Config</button>
+              <button class="btn btn-outline" onclick="testPaymentkhana()">🧪 Test</button>
+            </div>
+            <div id="pkTestResult" style="margin-top:.75rem;font-size:.82rem;"></div>
+          </div>
+        </div>
+
+        <!-- MANUAL VERIFICATION -->
+        <div class="section-card">
+          <div class="section-header"><h3>✋ Manual Payment Verification</h3></div>
+          <div class="section-body">
+            <div class="alert alert-warning" style="margin-bottom:1rem;">
+              User payment kare → Screenshot WhatsApp bheje → Tum verify karo → Admin panel mein premium grant karo
+            </div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label>WhatsApp Number (for verification)</label>
+                <input type="text" id="verifyWhatsapp" placeholder="923XXXXXXXXX (with country code)">
+                <div class="hint">User is number par payment screenshot bhejega</div>
+              </div>
+              <div class="form-group">
+                <label>Verification Email</label>
                 <input type="email" id="verifyEmail" placeholder="you@gmail.com">
               </div>
+              <div class="form-group form-grid single">
+                <label>Payment Instructions (shown to users)</label>
+                <textarea id="payInstructions" rows="3">EasyPaisa/JazzCash se payment karo:
+EasyPaisa: 03XX-XXXXXXX (Name)
+JazzCash: 03XX-XXXXXXX (Name)
+Payment ke baad screenshot WhatsApp par bhejo: 03XX-XXXXXXX
+24 ghante mein premium activate ho jaega۔</textarea>
+              </div>
             </div>
-            <button class="btn btn-green" onclick="saveLocalPayments()">💾 Save Local Payment Info</button>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-gold" onclick="saveManualPayment()">💾 Save Instructions</button>
+              <button class="btn btn-green" onclick="grantPremium()">✓ Grant Premium (This Browser)</button>
+              <button class="btn btn-danger" onclick="revokePremium()">✗ Revoke Premium</button>
+            </div>
           </div>
         </div>
 
-        <div class="section-card">
-          <div class="section-header"><h3>📊 Revenue Overview</h3></div>
-          <div class="section-body">
-            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;">
-              <div style="text-align:center;padding:1rem;background:var(--surface2);border-radius:var(--radius-sm);">
-                <div style="font-size:1.5rem;font-weight:700;color:var(--gold);" id="revMonthly">$0</div>
-                <div style="font-size:.75rem;color:var(--muted);">Monthly Revenue</div>
-              </div>
-              <div style="text-align:center;padding:1rem;background:var(--surface2);border-radius:var(--radius-sm);">
-                <div style="font-size:1.5rem;font-weight:700;color:var(--green-bright);" id="revYearly">$0</div>
-                <div style="font-size:.75rem;color:var(--muted);">Yearly Revenue</div>
-              </div>
-              <div style="text-align:center;padding:1rem;background:var(--surface2);border-radius:var(--radius-sm);">
-                <div style="font-size:1.5rem;font-weight:700;color:var(--text);" id="revTotal">$0</div>
-                <div style="font-size:.75rem;color:var(--muted);">Total Earned</div>
-              </div>
-            </div>
-          </div>
-        </div>
       </div>
 
       <!-- ── SUBSCRIPTIONS ── -->
@@ -980,12 +1197,14 @@ function loadAllData() {
   // Load saved settings
   const apiKey = localStorage.getItem('df_api_key') || '';
   if (document.getElementById('adminApiKey')) document.getElementById('adminApiKey').value = apiKey;
-  const stripeM = localStorage.getItem('df_stripe_monthly') || '';
-  const stripeY = localStorage.getItem('df_stripe_yearly') || '';
-  if (document.getElementById('stripeMonthly')) document.getElementById('stripeMonthly').value = stripeM;
-  if (document.getElementById('stripeYearly')) document.getElementById('stripeYearly').value = stripeY;
   const freeLimit = localStorage.getItem('df_free_limit') || '3';
   if (document.getElementById('freeLimit')) document.getElementById('freeLimit').value = freeLimit;
+
+  // Load all payment settings
+  loadPaymentSettings();
+
+  // Init payment tabs
+  payTab('stripe');
 
   // Users table
   const usersTable = document.getElementById('usersTable');
@@ -1024,18 +1243,132 @@ async function testApiKey() {
   } catch(e) { el.innerHTML = `<span class="badge badge-danger">✗ ${e.message}</span>`; }
 }
 
-function savePayments() {
-  localStorage.setItem('df_stripe_monthly', document.getElementById('stripeMonthly').value.trim());
-  localStorage.setItem('df_stripe_yearly', document.getElementById('stripeYearly').value.trim());
-  localStorage.setItem('df_price_monthly', document.getElementById('priceMonthly').value);
-  localStorage.setItem('df_price_yearly', document.getElementById('priceYearly').value);
-  toast('✓ Payment settings saved!');
+// ── PAYMENT TAB SWITCHER ──
+function payTab(name) {
+  ['stripe','ep','jc'].forEach(t => {
+    document.getElementById('tab'+t.charAt(0).toUpperCase()+t.slice(1)).style.display = t===name?'block':'none';
+  });
+  ['tabStripeBtn','tabEPBtn','tabJCBtn'].forEach((id,i) => {
+    const active = ['stripe','ep','jc'][i] === name;
+    document.getElementById(id).style.color = active ? 'var(--gold)' : '';
+    document.getElementById(id).style.borderColor = active ? 'var(--gold)' : '';
+  });
 }
 
-function saveLocalPayments() {
-  localStorage.setItem('df_easypaisa', document.getElementById('easypaisaNum').value);
-  localStorage.setItem('df_jazzcash', document.getElementById('jazzcashNum').value);
-  toast('✓ Local payment info saved!');
+// ── STRIPE ──
+function saveStripe() {
+  const fields = {
+    df_stripe_pub:     document.getElementById('stripePubKey').value.trim(),
+    df_stripe_secret:  document.getElementById('stripeSecretKey').value.trim(),
+    df_stripe_webhook: document.getElementById('stripeWebhook').value.trim(),
+    df_stripe_webhook_url: document.getElementById('stripeWebhookUrl').value.trim(),
+    df_stripe_monthly: document.getElementById('stripeMonthly').value.trim(),
+    df_stripe_yearly:  document.getElementById('stripeYearly').value.trim(),
+    df_price_monthly:  document.getElementById('priceMonthly').value,
+    df_price_yearly:   document.getElementById('priceYearly').value,
+  };
+  Object.entries(fields).forEach(([k,v]) => { if(v) localStorage.setItem(k,v); });
+  toast('✓ Stripe config saved!');
+  addActivity('Stripe payment config updated');
+}
+
+async function testStripe() {
+  const pub = document.getElementById('stripePubKey').value.trim() || localStorage.getItem('df_stripe_pub');
+  const el = document.getElementById('stripeTestResult');
+  if (!pub) { el.innerHTML = '<span style="color:var(--warning);">⚠ Publishable key daalen pehle</span>'; return; }
+  if (pub.startsWith('pk_live_') || pub.startsWith('pk_test_')) {
+    el.innerHTML = `<span class="badge badge-success">✓ Valid Stripe key format: ${pub.startsWith('pk_live_')?'LIVE MODE':'TEST MODE'}</span>`;
+  } else {
+    el.innerHTML = '<span class="badge badge-danger">✗ Invalid key — pk_live_ ya pk_test_ se shuru hona chahiye</span>';
+  }
+}
+
+// ── EASYPAISA ──
+function saveEasypaisa() {
+  const fields = {
+    df_ep_number:    document.getElementById('epNumber').value.trim(),
+    df_ep_name:      document.getElementById('epName').value.trim(),
+    df_ep_store_id:  document.getElementById('epStoreId').value.trim(),
+    df_ep_hash_key:  document.getElementById('epHashKey').value.trim(),
+    df_ep_price_monthly: document.getElementById('epPriceMonthly').value,
+    df_ep_price_yearly:  document.getElementById('epPriceYearly').value,
+    df_ep_confirm_msg:   document.getElementById('epConfirmMsg').value.trim(),
+    df_ep_whatsapp:      document.getElementById('epWhatsapp').value.trim(),
+  };
+  Object.entries(fields).forEach(([k,v]) => { if(v) localStorage.setItem(k,v); });
+  toast('✓ EasyPaisa config saved!');
+  addActivity('EasyPaisa config updated');
+}
+
+// ── JAZZCASH ──
+function saveJazzcash() {
+  const fields = {
+    df_jc_number:      document.getElementById('jcNumber').value.trim(),
+    df_jc_name:        document.getElementById('jcName').value.trim(),
+    df_jc_merchant_id: document.getElementById('jcMerchantId').value.trim(),
+    df_jc_password:    document.getElementById('jcPassword').value.trim(),
+    df_jc_salt:        document.getElementById('jcSalt').value.trim(),
+    df_jc_return_url:  document.getElementById('jcReturnUrl').value.trim(),
+    df_jc_price_monthly: document.getElementById('jcPriceMonthly').value,
+    df_jc_price_yearly:  document.getElementById('jcPriceYearly').value,
+  };
+  Object.entries(fields).forEach(([k,v]) => { if(v) localStorage.setItem(k,v); });
+  toast('✓ JazzCash config saved!');
+  addActivity('JazzCash config updated');
+}
+
+// ── PAYMENTKHANA ──
+function savePaymentkhana() {
+  const fields = {
+    df_pk_merchant_key: document.getElementById('pkMerchantKey').value.trim(),
+    df_pk_secret:       document.getElementById('pkSecret').value.trim(),
+    df_pk_success_url:  document.getElementById('pkSuccessUrl').value.trim(),
+    df_pk_fail_url:     document.getElementById('pkFailUrl').value.trim(),
+  };
+  Object.entries(fields).forEach(([k,v]) => { if(v) localStorage.setItem(k,v); });
+  toast('✓ Paymentkhana config saved!');
+  addActivity('Paymentkhana config updated');
+}
+function testPaymentkhana() {
+  const key = document.getElementById('pkMerchantKey').value.trim() || localStorage.getItem('df_pk_merchant_key');
+  const el = document.getElementById('pkTestResult');
+  if (!key) { el.innerHTML = '<span style="color:var(--warning);">⚠ Merchant key daalen pehle</span>'; return; }
+  el.innerHTML = '<span class="badge badge-blue">ℹ Paymentkhana key saved. Live test ke liye actual payment karna hoga.</span>';
+}
+
+// ── MANUAL PAYMENT ──
+function saveManualPayment() {
+  localStorage.setItem('df_verify_whatsapp', document.getElementById('verifyWhatsapp').value.trim());
+  localStorage.setItem('df_verify_email',    document.getElementById('verifyEmail').value.trim());
+  localStorage.setItem('df_pay_instructions',document.getElementById('payInstructions').value.trim());
+  toast('✓ Manual payment info saved!');
+  addActivity('Manual payment instructions updated');
+}
+
+// ── LOAD PAYMENT SETTINGS ──
+function loadPaymentSettings() {
+  const map = {
+    stripePubKey: 'df_stripe_pub', stripeSecretKey: 'df_stripe_secret',
+    stripeWebhook: 'df_stripe_webhook', stripeWebhookUrl: 'df_stripe_webhook_url',
+    stripeMonthly: 'df_stripe_monthly', stripeYearly: 'df_stripe_yearly',
+    priceMonthly: 'df_price_monthly', priceYearly: 'df_price_yearly',
+    epNumber: 'df_ep_number', epName: 'df_ep_name', epStoreId: 'df_ep_store_id',
+    epHashKey: 'df_ep_hash_key', epPriceMonthly: 'df_ep_price_monthly',
+    epPriceYearly: 'df_ep_price_yearly', epConfirmMsg: 'df_ep_confirm_msg',
+    epWhatsapp: 'df_ep_whatsapp', jcNumber: 'df_jc_number', jcName: 'df_jc_name',
+    jcMerchantId: 'df_jc_merchant_id', jcPassword: 'df_jc_password',
+    jcSalt: 'df_jc_salt', jcReturnUrl: 'df_jc_return_url',
+    jcPriceMonthly: 'df_jc_price_monthly', jcPriceYearly: 'df_jc_price_yearly',
+    pkMerchantKey: 'df_pk_merchant_key', pkSecret: 'df_pk_secret',
+    pkSuccessUrl: 'df_pk_success_url', pkFailUrl: 'df_pk_fail_url',
+    verifyWhatsapp: 'df_verify_whatsapp', verifyEmail: 'df_verify_email',
+    payInstructions: 'df_pay_instructions',
+  };
+  Object.entries(map).forEach(([elId, key]) => {
+    const el = document.getElementById(elId);
+    const val = localStorage.getItem(key);
+    if (el && val) el.value = val;
+  });
 }
 
 function saveFreeLimit() {
