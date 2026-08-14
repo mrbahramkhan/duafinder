@@ -6,18 +6,13 @@
 <title>Dua Finder | دعا فائنڈر — Find Islamic Duas from Quran & Hadith</title>
 <meta name="description" content="Find authentic duas from Quran and Hadith for any situation. Search in English or Urdu. Get Arabic text, transliteration, and translation instantly.">
 <meta name="keywords" content="dua finder, islamic dua, quran dua, hadith dua, urdu dua, arabic dua, dua for stress, dua for exam, dua for rizq, دعا, اسلامی دعا">
-<meta name="author" content="Dua Finder">
 <meta name="robots" content="index, follow">
-<link rel="canonical" href="https://duafinder.netlify.app/">
+<link rel="canonical" href="https://mrbahramkhan.github.io/duafinder/">
 <meta property="og:title" content="Dua Finder — Find Islamic Duas Instantly">
-<meta property="og:description" content="Search authentic duas from Quran & Hadith in English or Urdu. Arabic text with transliteration and translation.">
+<meta property="og:description" content="Search authentic duas from Quran & Hadith in English or Urdu.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://duafinder.netlify.app/">
-<meta property="og:image" content="https://duafinder.netlify.app/og-image.svg">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Dua Finder — Find Islamic Duas Instantly">
-<meta name="twitter:description" content="Find authentic duas from Quran and Hadith for any situation.">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Dua Finder","description":"AI-powered Islamic dua finder from Quran and Hadith","url":"https://duafinder.netlify.app","applicationCategory":"ReligiousApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<meta property="og:url" content="https://mrbahramkhan.github.io/duafinder/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Dua Finder","description":"AI-powered Islamic dua finder","url":"https://mrbahramkhan.github.io/duafinder","applicationCategory":"ReligiousApplication"}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Nastaliq+Urdu:wght@400;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -26,61 +21,58 @@
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--cream);color:var(--ink);font-family:'Inter',sans-serif;min-height:100vh;transition:background .3s,color .3s}
 body.dark{--cream:#0F1117;--ink:#E8E8F0;--ink-muted:#7A7A9A;--border:rgba(200,168,75,0.15);--green-light:#1A2E22;--shadow:0 2px 16px rgba(0,0,0,0.3)}
-body.dark .search-card,body.dark .dua-card,body.dark .api-setup-card{background:#1A1D26;border-color:rgba(200,168,75,0.15)}
-body.dark textarea,body.dark input{background:#0F1117;color:#E8E8F0;border-color:rgba(200,168,75,0.2)}
-body.dark .topic-pill{color:#7A7A9A;border-color:rgba(200,168,75,0.15)}
+body.dark .search-card,body.dark .dua-card,body.dark .plan-section{background:#1A1D26}
+body.dark textarea{background:#0F1117;color:#E8E8F0}
+body.dark .topic-pill{color:#7A7A9A}
 body.dark .translation-ur{background:#1A2410}
 body.dark .disclaimer{background:#1A2E22}
-body.dark footer{border-color:rgba(200,168,75,0.1)}
+body.dark .modal-box{background:#1A1D26}
 
-/* HEADER */
 .header{background:var(--green-deep);padding:2rem 1.5rem 1.75rem;text-align:center;position:relative;overflow:hidden}
 .header::before{content:'';position:absolute;inset:0;background-image:repeating-linear-gradient(60deg,rgba(200,168,75,.07) 0,rgba(200,168,75,.07) 1px,transparent 1px,transparent 30px),repeating-linear-gradient(-60deg,rgba(200,168,75,.07) 0,rgba(200,168,75,.07) 1px,transparent 1px,transparent 30px);pointer-events:none}
 .header-top{display:flex;justify-content:flex-end;margin-bottom:.75rem;position:relative;z-index:1}
-.dark-toggle{background:rgba(255,255,255,.1);border:1px solid rgba(200,168,75,.3);border-radius:99px;padding:5px 12px;color:rgba(255,255,255,.7);font-size:.75rem;cursor:pointer;font-family:inherit;transition:all .15s}
-.dark-toggle:hover{background:rgba(200,168,75,.2);color:#fff}
+.dark-toggle{background:rgba(255,255,255,.1);border:1px solid rgba(200,168,75,.3);border-radius:99px;padding:5px 12px;color:rgba(255,255,255,.7);font-size:.75rem;cursor:pointer;font-family:inherit}
 .bismillah{font-family:'Amiri',serif;font-size:1.9rem;color:var(--gold);direction:rtl;margin-bottom:.5rem;position:relative;z-index:1}
 .header h1{font-size:1.5rem;font-weight:600;color:#fff;letter-spacing:-.02em;margin-bottom:.3rem;position:relative;z-index:1}
 .header-sub{font-family:'Noto Nastaliq Urdu',serif;font-size:.95rem;color:rgba(255,255,255,.65);direction:rtl;position:relative;z-index:1}
 .gold-line{width:50px;height:2px;background:var(--gold);margin:.75rem auto;border-radius:2px;position:relative;z-index:1}
 
-/* DOTA - Dua of the Day */
 .dota-bar{background:linear-gradient(135deg,#0D2B1F,#1A3A2A);border-bottom:1px solid rgba(200,168,75,.2);padding:.65rem 1.5rem;display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer}
-.dota-bar:hover{background:linear-gradient(135deg,#1A3A2A,#2D6A4F)}
 .dota-label{font-size:.72rem;font-weight:600;color:var(--gold);text-transform:uppercase;letter-spacing:.07em;white-space:nowrap}
 .dota-text{font-family:'Amiri',serif;font-size:1rem;color:rgba(255,255,255,.8);direction:rtl}
 .dota-hint{font-size:.7rem;color:rgba(255,255,255,.4);white-space:nowrap}
 
-/* NAV */
 .nav-bar{background:var(--green-deep);border-top:1px solid rgba(200,168,75,.15);display:flex;justify-content:center;gap:6px;padding:.6rem 1rem;flex-wrap:wrap}
 .nav-pill{padding:5px 13px;border-radius:99px;font-size:.76rem;font-weight:500;cursor:pointer;border:1px solid rgba(200,168,75,.3);color:rgba(255,255,255,.7);background:transparent;text-decoration:none;transition:all .15s;font-family:inherit}
 .nav-pill:hover,.nav-pill.active{background:var(--gold);color:var(--green-deep);border-color:var(--gold)}
 
-/* CONTAINER */
 .container{max-width:760px;margin:0 auto;padding:1.5rem 1.25rem 5rem}
 
-/* API SETUP */
-.api-setup-card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem;margin-bottom:1.25rem;box-shadow:var(--shadow)}
-.api-setup-card.hidden{display:none}
-.api-row{display:flex;gap:8px;align-items:center}
-.api-row input{flex:1;padding:.65rem .9rem;border:1px solid var(--border);border-radius:var(--radius-sm);font-size:.85rem;font-family:monospace;background:var(--cream);color:var(--ink);outline:none}
-.api-row input:focus{border-color:var(--gold)}
-.api-save-btn{padding:.65rem 1rem;background:var(--green-deep);color:#fff;border:none;border-radius:var(--radius-sm);font-size:.82rem;font-weight:600;cursor:pointer;white-space:nowrap;font-family:inherit}
-.api-note{font-size:.72rem;color:var(--ink-muted);margin-top:.4rem}
-.api-note a{color:var(--green-mid)}
+/* PRICING SECTION */
+.plan-section{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;margin-bottom:1.25rem;box-shadow:var(--shadow)}
+.plan-section.hidden{display:none}
+.plan-title{font-size:.73rem;font-weight:600;color:var(--green-mid);text-transform:uppercase;letter-spacing:.08em;margin-bottom:1rem}
+.plans-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:1rem}
+.plan-card{border:2px solid var(--border);border-radius:var(--radius-sm);padding:1rem;text-align:center;cursor:pointer;transition:all .15s;position:relative}
+.plan-card:hover{border-color:var(--gold);background:var(--gold-light)}
+.plan-card.popular{border-color:var(--gold);background:linear-gradient(135deg,#1A3A2A,#2D6A4F)}
+.plan-badge{position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:var(--gold);color:var(--green-deep);font-size:.62rem;font-weight:700;padding:2px 10px;border-radius:99px;white-space:nowrap}
+.plan-name{font-size:.72rem;font-weight:600;color:var(--ink-muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.35rem}
+.plan-card.popular .plan-name{color:rgba(255,255,255,.7)}
+.plan-price{font-size:1.6rem;font-weight:700;color:var(--green-deep);line-height:1}
+.plan-card.popular .plan-price{color:#fff}
+.plan-period{font-size:.7rem;color:var(--ink-muted);margin-bottom:.5rem}
+.plan-card.popular .plan-period{color:rgba(255,255,255,.6)}
+.plan-features{font-size:.72rem;color:var(--ink-muted);line-height:1.8;text-align:left}
+.plan-card.popular .plan-features{color:rgba(255,255,255,.75)}
+.pay-btn{width:100%;padding:.85rem;background:var(--green-deep);color:#fff;border:none;border-radius:var(--radius-sm);font-size:.93rem;font-weight:600;cursor:pointer;font-family:inherit;transition:background .15s;display:flex;align-items:center;justify-content:center;gap:8px}
+.pay-btn:hover{background:var(--green-mid)}
+.pay-btn .urdu{font-family:'Noto Nastaliq Urdu',serif;direction:rtl}
+.already-premium{text-align:center;padding:.75rem;background:var(--green-light);border-radius:var(--radius-sm);font-size:.85rem;color:var(--green-mid);font-weight:500}
+.free-note{text-align:center;font-size:.75rem;color:var(--ink-muted);margin-top:.65rem}
+.free-note a{color:var(--green-mid);cursor:pointer}
 
-/* RAMADAN COUNTDOWN */
-.countdown-bar{background:var(--gold-light);border:1px solid rgba(200,168,75,.4);border-radius:var(--radius-sm);padding:.65rem 1rem;margin-bottom:1rem;text-align:center;font-size:.82rem;color:var(--gold-dark);display:flex;align-items:center;justify-content:center;gap:8px}
-body.dark .countdown-bar{background:rgba(200,168,75,.1);color:var(--gold)}
-
-/* PREMIUM BANNER */
-.premium-banner{background:linear-gradient(135deg,var(--green-deep) 0%,#2D6A4F 100%);border-radius:var(--radius);padding:.9rem 1.25rem;margin-bottom:1.25rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;box-shadow:var(--shadow)}
-.premium-banner.hidden{display:none}
-.premium-banner p{color:rgba(255,255,255,.85);font-size:.83rem;line-height:1.5}
-.premium-banner strong{color:var(--gold)}
-.upgrade-btn{padding:7px 16px;background:var(--gold);color:var(--green-deep);border:none;border-radius:99px;font-size:.8rem;font-weight:700;cursor:pointer;white-space:nowrap;font-family:inherit}
-
-/* SEARCH CARD */
+/* SEARCH */
 .search-card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;margin-bottom:1.25rem;box-shadow:var(--shadow)}
 .search-label{font-size:.73rem;font-weight:600;color:var(--green-mid);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.75rem}
 .lang-toggle{display:flex;gap:6px;margin-bottom:.85rem}
@@ -97,29 +89,23 @@ textarea.urdu-input{font-family:'Noto Nastaliq Urdu',serif;font-size:1.05rem;dir
 .search-footer{display:flex;align-items:center;justify-content:space-between;margin-top:.65rem}
 .search-count{font-size:.72rem;color:var(--ink-muted)}
 .search-count span{color:var(--green-mid);font-weight:600}
-.history-btn{font-size:.72rem;color:var(--green-mid);cursor:pointer;background:none;border:none;font-family:inherit;padding:0}
 .find-btn{width:100%;margin-top:.85rem;padding:.85rem;background:var(--green-deep);color:#fff;border:none;border-radius:var(--radius-sm);font-size:.93rem;font-weight:600;cursor:pointer;transition:background .15s;display:flex;align-items:center;justify-content:center;gap:8px;font-family:inherit}
 .find-btn:hover{background:var(--green-mid)}
 .find-btn:disabled{background:#aaa;cursor:not-allowed}
 .find-btn .btn-urdu{font-family:'Noto Nastaliq Urdu',serif;font-size:.95rem;direction:rtl}
 
-/* HISTORY */
-.history-panel{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:1rem 1.25rem;margin-bottom:1.25rem;display:none}
-body.dark .history-panel{background:#1A1D26}
-.history-panel.show{display:block}
-.history-item{display:flex;align-items:center;gap:8px;padding:.45rem 0;border-bottom:1px solid var(--border);cursor:pointer;font-size:.82rem;color:var(--ink-muted)}
-.history-item:last-child{border-bottom:none}
-.history-item:hover{color:var(--green-mid)}
-.history-item .hi-text{flex:1}
-.history-item .hi-time{font-size:.68rem;white-space:nowrap}
+/* LOCKED OVERLAY */
+.locked-overlay{background:rgba(26,58,42,.95);border-radius:var(--radius);padding:2rem;text-align:center;margin-bottom:1.25rem;display:none}
+.locked-overlay.show{display:block}
+.locked-overlay h3{color:var(--gold);font-size:1.1rem;margin-bottom:.5rem}
+.locked-overlay p{color:rgba(255,255,255,.75);font-size:.85rem;margin-bottom:1rem;line-height:1.6}
+.unlock-btn{background:var(--gold);color:var(--green-deep);border:none;border-radius:var(--radius-sm);padding:.75rem 1.5rem;font-size:.9rem;font-weight:700;cursor:pointer;font-family:inherit}
 
-/* LOADING */
+/* RESULTS */
 .loading{text-align:center;padding:2.5rem;color:var(--ink-muted)}
 .loading-spinner{width:34px;height:34px;border:3px solid var(--gold-light);border-top-color:var(--gold);border-radius:50%;animation:spin .8s linear infinite;margin:0 auto .85rem}
 @keyframes spin{to{transform:rotate(360deg)}}
 .loading-urdu{font-family:'Noto Nastaliq Urdu',serif;font-size:.95rem;direction:rtl;color:var(--green-mid);margin-top:4px}
-
-/* DUA CARDS */
 .results-header{font-size:.73rem;font-weight:600;color:var(--green-mid);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.85rem;padding-bottom:.45rem;border-bottom:1px solid var(--border)}
 .dua-card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);margin-bottom:1.1rem;overflow:hidden;box-shadow:var(--shadow);transition:box-shadow .15s}
 .dua-card:hover{box-shadow:0 4px 24px rgba(26,58,42,.1)}
@@ -137,46 +123,23 @@ body.dark .arabic-text{color:#88C8A0}
 .translation-ur{font-family:'Noto Nastaliq Urdu',serif;font-size:.97rem;direction:rtl;text-align:right;line-height:2;color:var(--green-deep);padding:.7rem .95rem;background:#fdf9f0;border-radius:var(--radius-sm);border-right:3px solid var(--gold-light)}
 body.dark .translation-ur{color:#88C8A0}
 .dua-context-box{margin-top:.75rem;padding-top:.75rem;border-top:1px solid var(--border);font-size:.78rem;color:var(--ink-muted);line-height:1.6}
-.dua-context-box strong{color:var(--green-mid);font-weight:600}
+.dua-context-box strong{color:var(--green-mid)}
 .when-ur{font-family:'Noto Nastaliq Urdu',serif;font-size:.85rem;direction:rtl;text-align:right;color:var(--green-mid);margin-top:3px}
 .card-actions{display:flex;gap:7px;margin-top:.75rem;flex-wrap:wrap}
 .action-btn{display:inline-flex;align-items:center;gap:4px;padding:5px 11px;border-radius:99px;border:1px solid var(--border);background:transparent;font-size:.72rem;color:var(--ink-muted);cursor:pointer;transition:all .15s;font-family:inherit}
 .action-btn:hover{background:var(--gold-light);border-color:var(--gold);color:var(--gold-dark)}
 .action-btn.fav.saved{background:var(--green-light);border-color:var(--green-mid);color:var(--green-mid)}
-.whatsapp-btn{background:#25D366;border-color:#25D366;color:#fff}
-.whatsapp-btn:hover{background:#128C7E;border-color:#128C7E;color:#fff}
-
-/* PAYWALL MODAL */
-.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:100;align-items:center;justify-content:center;padding:1rem}
-.modal-overlay.show{display:flex}
-.modal{background:#fff;border-radius:var(--radius);padding:2rem;max-width:400px;width:100%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.2)}
-body.dark .modal{background:#1A1D26}
-.modal h2{font-size:1.25rem;font-weight:600;color:var(--green-deep);margin-bottom:.4rem}
-body.dark .modal h2{color:#E8E8F0}
-.modal p{font-size:.85rem;color:var(--ink-muted);line-height:1.6;margin-bottom:1.1rem}
-.modal-plans{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:1.1rem}
-.plan-card{border:2px solid var(--border);border-radius:var(--radius-sm);padding:.8rem;cursor:pointer;transition:all .15s;text-align:left}
-.plan-card:hover,.plan-card.selected{border-color:var(--gold);background:var(--gold-light)}
-body.dark .plan-card:hover,body.dark .plan-card.selected{background:rgba(200,168,75,.1)}
-.plan-name{font-size:.72rem;font-weight:600;color:var(--ink-muted);text-transform:uppercase;letter-spacing:.06em}
-.plan-price{font-size:1.35rem;font-weight:700;color:var(--green-deep);margin:3px 0 2px}
-body.dark .plan-price{color:#E8E8F0}
-.plan-desc{font-size:.7rem;color:var(--ink-muted)}
-.plan-badge{font-size:.62rem;background:var(--gold);color:var(--green-deep);padding:2px 6px;border-radius:99px;font-weight:700;display:inline-block;margin-bottom:3px}
-.pay-btn{width:100%;padding:.8rem;background:var(--green-deep);color:#fff;border:none;border-radius:var(--radius-sm);font-size:.9rem;font-weight:600;cursor:pointer;margin-bottom:.6rem;font-family:inherit}
-.pay-btn:hover{background:var(--green-mid)}
-.modal-close{font-size:.77rem;color:var(--ink-muted);cursor:pointer;background:none;border:none;font-family:inherit}
+.wa-btn{background:#25D366;border-color:#25D366;color:#fff}
+.wa-btn:hover{background:#128C7E;border-color:#128C7E;color:#fff}
 
 /* DOTA MODAL */
-.dota-modal{background:#fff;border-radius:var(--radius);padding:1.75rem;max-width:480px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.2)}
-body.dark .dota-modal{background:#1A1D26}
-.dota-modal .arabic-text{font-size:1.4rem}
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:100;align-items:center;justify-content:center;padding:1rem}
+.modal-overlay.show{display:flex}
+.modal-box{background:#fff;border-radius:var(--radius);padding:1.75rem;max-width:480px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.2);max-height:90vh;overflow-y:auto}
 
-/* HISTORY MODAL */
-.hist-modal{background:#fff;border-radius:var(--radius);padding:1.75rem;max-width:400px;width:100%;max-height:80vh;overflow-y:auto}
-body.dark .hist-modal{background:#1A1D26}
+/* PAYMENT SUCCESS */
+.success-box{background:var(--green-light);border:1px solid var(--green-mid);border-radius:var(--radius-sm);padding:1rem 1.25rem;margin-bottom:1rem;text-align:center;font-size:.88rem;color:var(--green-mid);font-weight:500}
 
-/* DISCLAIMER */
 .disclaimer{margin-top:1.75rem;padding:.85rem 1.1rem;background:var(--green-light);border-radius:var(--radius-sm);border-left:3px solid var(--green-mid);font-size:.76rem;color:var(--ink-muted);line-height:1.6}
 .disclaimer strong{color:var(--green-mid)}
 .disclaimer-ur{font-family:'Noto Nastaliq Urdu',serif;direction:rtl;text-align:right;font-size:.82rem;margin-top:.35rem;color:var(--green-mid)}
@@ -185,55 +148,30 @@ footer a{color:var(--green-mid);text-decoration:none}
 .error-box{background:#fff5f5;border:1px solid #fcc;border-radius:var(--radius-sm);padding:.9rem 1.1rem;font-size:.87rem;color:#c0392b}
 .toast{position:fixed;bottom:1.5rem;left:50%;transform:translateX(-50%);background:var(--green-deep);color:#fff;padding:.6rem 1.2rem;border-radius:99px;font-size:.8rem;font-weight:500;z-index:200;opacity:0;transition:opacity .25s;pointer-events:none;white-space:nowrap}
 .toast.show{opacity:1}
-@media(max-width:500px){.bismillah{font-size:1.4rem}.header h1{font-size:1.15rem}.arabic-text{font-size:1.25rem}.modal-plans{grid-template-columns:1fr}.nav-pill{font-size:.7rem;padding:4px 10px}.dota-text{display:none}}
+.countdown-bar{background:var(--gold-light);border:1px solid rgba(200,168,75,.4);border-radius:var(--radius-sm);padding:.65rem 1rem;margin-bottom:1rem;text-align:center;font-size:.82rem;color:var(--gold-dark);display:none}
+body.dark .countdown-bar{background:rgba(200,168,75,.1);color:var(--gold)}
+@media(max-width:500px){.bismillah{font-size:1.4rem}.header h1{font-size:1.15rem}.arabic-text{font-size:1.25rem}.plans-grid{grid-template-columns:1fr}.nav-pill{font-size:.7rem;padding:4px 10px}.dota-text{display:none}}
 </style>
 </head>
 <body>
 
-<!-- PAYWALL MODAL -->
-<div class="modal-overlay" id="paywallModal">
-  <div class="modal">
-    <div style="font-size:2rem;margin-bottom:.4rem">☽</div>
-    <h2>You've used all free searches</h2>
-    <p>Upgrade to <strong style="color:var(--green-mid)">Dua Finder Premium</strong> for unlimited searches, saved favorites & more.</p>
-    <div class="modal-plans">
-      <div class="plan-card" id="planMonthly" onclick="selectPlan('monthly')">
-        <div class="plan-name">Monthly</div>
-        <div class="plan-price">$3</div>
-        <div class="plan-desc">per month</div>
-      </div>
-      <div class="plan-card selected" id="planYearly" onclick="selectPlan('yearly')">
-        <div class="plan-badge">BEST VALUE</div>
-        <div class="plan-name">Yearly</div>
-        <div class="plan-price">$25</div>
-        <div class="plan-desc">save 30%</div>
-      </div>
-    </div>
-    <button class="pay-btn" onclick="handlePayment()">Continue with Stripe →</button>
-    <div style="font-size:.7rem;color:var(--ink-muted);margin-bottom:.65rem">🔒 Secure · Cancel anytime</div>
-    <button class="modal-close" onclick="closeModal('paywall')">No thanks, continue free</button>
-  </div>
-</div>
-
 <!-- DOTA MODAL -->
 <div class="modal-overlay" id="dotaModal">
-  <div class="dota-modal">
+  <div class="modal-box">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem">
       <span style="font-size:.72rem;font-weight:600;color:var(--gold);text-transform:uppercase;letter-spacing:.07em">☽ Dua of the Day</span>
-      <button onclick="closeModal('dota')" style="background:none;border:none;cursor:pointer;color:var(--ink-muted);font-size:1.2rem">✕</button>
+      <button onclick="closeModal()" style="background:none;border:none;cursor:pointer;color:var(--ink-muted);font-size:1.3rem;line-height:1">✕</button>
     </div>
     <div id="dotaContent"></div>
-    <div class="card-actions" style="margin-top:1rem">
-      <button class="action-btn whatsapp-btn" onclick="shareDotaWA()">📱 Share on WhatsApp</button>
+    <div style="display:flex;gap:8px;margin-top:1rem;flex-wrap:wrap">
+      <button class="action-btn wa-btn" onclick="shareDotaWA()">📱 Share on WhatsApp</button>
       <button class="action-btn" onclick="copyDota()">⧉ Copy</button>
     </div>
   </div>
 </div>
 
-<!-- TOAST -->
 <div class="toast" id="toast"></div>
 
-<!-- HEADER -->
 <header class="header">
   <div class="header-top">
     <button class="dark-toggle" onclick="toggleDark()" id="darkBtn">🌙 Dark</button>
@@ -244,41 +182,72 @@ footer a{color:var(--green-mid);text-decoration:none}
   <p class="header-sub">اپنا مسئلہ لکھیں، قرآن و حدیث سے دعا پائیں</p>
 </header>
 
-<!-- DOTA BAR -->
-<div class="dota-bar" onclick="showDota()" title="Click to see Dua of the Day">
+<div class="dota-bar" onclick="showDota()">
   <span class="dota-label">☽ Dua of the Day</span>
   <span class="dota-text" id="dotaPreview">رَبِّ زِدْنِي عِلْمًا</span>
-  <span class="dota-hint">Click to read →</span>
+  <span class="dota-hint">Tap to read →</span>
 </div>
 
-<!-- NAV -->
 <nav class="nav-bar">
-  <a class="nav-pill active" href="index.html">🔍 Find Duas</a>
-  <a class="nav-pill" href="#" onclick="openModal('paywall');return false">⭐ Premium</a>
+  <a class="nav-pill active" href="#">🔍 Find Duas</a>
+  <a class="nav-pill" href="#pricing">⭐ Premium</a>
   <a class="nav-pill" href="#favorites">❤️ Favorites</a>
-  <a class="nav-pill" href="#" onclick="toggleHistory();return false">🕐 History</a>
-  <a class="nav-pill" href="/admin.html" style="opacity:.5;font-size:.68rem">⚙ Admin</a>
 </nav>
 
 <main class="container">
 
-  <!-- COUNTDOWN -->
   <div class="countdown-bar" id="countdownBar"></div>
 
-  <!-- PREMIUM BANNER -->
-  <div class="premium-banner" id="premiumBanner">
-    <p>🌟 <strong id="searchesLeftText">3 free searches left.</strong> Upgrade for unlimited duas.</p>
-    <button class="upgrade-btn" onclick="openModal('paywall')">Upgrade $3/mo</button>
+  <!-- PRICING / PAYMENT SECTION -->
+  <div id="pricing">
+  <section class="plan-section" id="planSection">
+    <div class="plan-title">☽ Choose Your Plan — اپنا پلان چنیں</div>
+
+    <div class="plans-grid">
+      <div class="plan-card" onclick="choosePlan('free')">
+        <div class="plan-name">Free</div>
+        <div class="plan-price">$0</div>
+        <div class="plan-period">forever</div>
+        <div class="plan-features">✓ 3 searches/day<br>✗ No favorites<br>✗ No history</div>
+      </div>
+      <div class="plan-card popular" onclick="choosePlan('monthly')">
+        <div class="plan-badge">MOST POPULAR</div>
+        <div class="plan-name">Monthly</div>
+        <div class="plan-price">$3</div>
+        <div class="plan-period">per month</div>
+        <div class="plan-features">✓ Unlimited searches<br>✓ Save favorites<br>✓ Search history</div>
+      </div>
+      <div class="plan-card" onclick="choosePlan('yearly')">
+        <div class="plan-badge" style="background:var(--green-mid);color:#fff">SAVE 30%</div>
+        <div class="plan-name">Yearly</div>
+        <div class="plan-price">$25</div>
+        <div class="plan-period">per year</div>
+        <div class="plan-features">✓ Everything in Monthly<br>✓ Priority support<br>✓ Early features</div>
+      </div>
+    </div>
+
+    <button class="pay-btn" id="payBtn" onclick="handlePayment()">
+      <span>🔒 Subscribe — Secure Payment</span>
+      <span class="urdu">ابھی شروع کریں</span>
+    </button>
+    <div class="free-note">
+      Already paid? <a onclick="checkPremium()">Click here to activate</a> ·
+      <a onclick="useFree()">Continue with free (3/day)</a>
+    </div>
+  </section>
+
+  <section class="plan-section hidden" id="premiumActiveSection">
+    <div class="already-premium">
+      ⭐ Premium Active — Unlimited searches unlocked! JazakAllah Khair 🤲
+    </div>
+  </section>
   </div>
 
-  <!-- API SETUP -->
-  <div class="api-setup-card" id="apiSetupCard">
-    <div style="font-size:.73rem;font-weight:600;color:var(--green-mid);text-transform:uppercase;letter-spacing:.07em;margin-bottom:.6rem">🔑 One-time Setup — Enter API Key</div>
-    <div class="api-row">
-      <input type="password" id="apiKeyInput" placeholder="sk-ant-api03-..." autocomplete="off">
-      <button class="api-save-btn" onclick="saveApiKey()">Save & Start</button>
-    </div>
-    <div class="api-note">Free key at <a href="https://console.anthropic.com" target="_blank">console.anthropic.com</a> — stored in your browser only, never shared.</div>
+  <!-- LOCKED OVERLAY -->
+  <div class="locked-overlay" id="lockedOverlay">
+    <h3>🔒 Free limit reached</h3>
+    <p>You've used your 3 free searches today.<br>Upgrade for unlimited duas.</p>
+    <button class="unlock-btn" onclick="scrollToPricing()">Upgrade Now →</button>
   </div>
 
   <!-- SEARCH -->
@@ -292,8 +261,7 @@ footer a{color:var(--green-mid);text-decoration:none}
     <div class="topics-label" id="topicsLabel">Quick topics:</div>
     <div class="topics" id="topicPills"></div>
     <div class="search-footer">
-      <div class="search-count">Searches: <span id="searchCount">0</span> / <span id="searchLimit">3</span></div>
-      <button class="history-btn" onclick="toggleHistory()">🕐 Recent searches</button>
+      <div class="search-count" id="searchCountEl"></div>
     </div>
     <button class="find-btn" id="findBtn" onclick="findDua()">
       <span>Find Duas</span>
@@ -301,19 +269,8 @@ footer a{color:var(--green-mid);text-decoration:none}
     </button>
   </section>
 
-  <!-- HISTORY PANEL -->
-  <div class="history-panel" id="historyPanel">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.65rem">
-      <span style="font-size:.73rem;font-weight:600;color:var(--green-mid);text-transform:uppercase;letter-spacing:.07em">🕐 Recent Searches</span>
-      <button onclick="clearHistory()" style="font-size:.7rem;color:var(--ink-muted);background:none;border:none;cursor:pointer;font-family:inherit">Clear</button>
-    </div>
-    <div id="historyList"></div>
-  </div>
-
-  <!-- OUTPUT -->
   <div id="output" role="region" aria-live="polite"></div>
 
-  <!-- FAVORITES -->
   <div id="favorites" style="display:none;margin-top:1.5rem">
     <div class="results-header">❤️ Saved Favorites</div>
     <div id="favoritesOutput"></div>
@@ -326,64 +283,58 @@ footer a{color:var(--green-mid);text-decoration:none}
 </main>
 
 <footer>
-  <p>© 2026 Dua Finder · <a href="#">Privacy</a> · <a href="mailto:hello@duafinder.app">Contact</a> · Made with ❤️ for the Ummah</p>
+  <p>© 2026 Dua Finder · <a href="#">Privacy</a> · <a href="admin.html" style="opacity:.3;font-size:.68rem">Admin</a> · Made with ❤️ for the Ummah</p>
 </footer>
 
 <script>
-// ── CONFIG ──
-const STRIPE_MONTHLY = localStorage.getItem('df_stripe_monthly') || '#';
-const STRIPE_YEARLY  = localStorage.getItem('df_stripe_yearly')  || '#';
-const FREE_LIMIT     = parseInt(localStorage.getItem('df_free_limit') || '3');
+// ══════════════════════════════════════════
+//  CONFIG — Admin panel se set hota hai
+// ══════════════════════════════════════════
+const API_KEY       = localStorage.getItem('df_api_key') || '';
+const STRIPE_MONTHLY= localStorage.getItem('df_stripe_monthly') || 'https://buy.stripe.com/test_placeholder';
+const STRIPE_YEARLY = localStorage.getItem('df_stripe_yearly')  || 'https://buy.stripe.com/test_placeholder';
+const FREE_LIMIT    = parseInt(localStorage.getItem('df_free_limit') || '3');
 
-let apiKey      = localStorage.getItem('df_api_key') || '';
+// ══════════════════════════════════════════
+//  STATE
+// ══════════════════════════════════════════
 let isPremium   = localStorage.getItem('df_premium') === 'true';
 let searchCount = parseInt(localStorage.getItem('df_search_count') || '0');
 let favorites   = JSON.parse(localStorage.getItem('df_favorites') || '[]');
-let history     = JSON.parse(localStorage.getItem('df_history') || '[]');
-let selectedPlan= 'yearly';
+let searchHist  = JSON.parse(localStorage.getItem('df_history') || '[]');
 let currentLang = 'en';
-let _duas       = [];
 let isDark      = localStorage.getItem('df_dark') === 'true';
+let selectedPlan= 'monthly';
+let _duas       = [];
 
-// ── INIT ──
+// ══════════════════════════════════════════
+//  INIT
+// ══════════════════════════════════════════
 function init() {
-  // Dark mode
   if (isDark) { document.body.classList.add('dark'); document.getElementById('darkBtn').textContent = '☀️ Light'; }
-
-  // API key
-  if (apiKey) document.getElementById('apiSetupCard').classList.add('hidden');
-
-  // Premium
-  if (isPremium) {
-    document.getElementById('premiumBanner').classList.add('hidden');
-    document.getElementById('searchLimit').textContent = '∞';
-    document.getElementById('searchCount').textContent = searchCount;
-  } else {
-    updateSearchUI();
-  }
-
-  // Countdown
   renderCountdown();
-
-  // Dota
   renderDota();
-
-  // Pills
   renderPills();
-
-  // History
-  renderHistoryPanel();
-
-  // Favorites
   renderFavorites();
+  updatePlanUI();
+  updateSearchUI();
 
-  // Stats
-  let stats = JSON.parse(localStorage.getItem('df_stats') || '{"searches":0,"topics":{}}');
-  stats.pageViews = (stats.pageViews || 0) + 1;
-  localStorage.setItem('df_stats', JSON.stringify(stats));
+  // Track pageview
+  let s = JSON.parse(localStorage.getItem('df_stats') || '{}');
+  s.pageViews = (s.pageViews||0)+1;
+  localStorage.setItem('df_stats', JSON.stringify(s));
+
+  // Check URL for payment success
+  if (window.location.search.includes('success=1') || window.location.hash.includes('success')) {
+    activatePremium();
+    toast('✓ Payment successful! Premium activated 🌟');
+    document.getElementById('output').innerHTML = '<div class="success-box">✓ JazakAllah Khair! Premium unlocked — unlimited duas for you! 🤲</div>';
+  }
 }
 
-// ── DARK MODE ──
+// ══════════════════════════════════════════
+//  DARK MODE
+// ══════════════════════════════════════════
 function toggleDark() {
   isDark = !isDark;
   document.body.classList.toggle('dark', isDark);
@@ -391,164 +342,194 @@ function toggleDark() {
   localStorage.setItem('df_dark', isDark);
 }
 
-// ── COUNTDOWN ──
+// ══════════════════════════════════════════
+//  COUNTDOWN
+// ══════════════════════════════════════════
 function renderCountdown() {
   const bar = document.getElementById('countdownBar');
   const now = new Date();
-  const year = now.getFullYear();
-  // Ramadan 2027 approx March 10
-  const ramadan = new Date(year + (now.getMonth() > 3 ? 1 : 0), 2, 10);
+  const ramadan = new Date(now.getFullYear() + (now.getMonth() > 3 ? 1 : 0), 2, 10);
   const diff = Math.ceil((ramadan - now) / (1000*60*60*24));
   if (diff > 0 && diff < 365) {
-    bar.innerHTML = `🌙 Ramadan ${year + (now.getMonth() > 3 ? 1 : 0)} in approx <strong>${diff} days</strong> — Start collecting your duas now`;
-    bar.style.display = 'flex';
-  } else {
-    bar.style.display = 'none';
+    bar.innerHTML = `🌙 Ramadan in approx <strong>${diff} days</strong> — Collect your duas now`;
+    bar.style.display = 'block';
   }
 }
 
-// ── DOTA (Dua of the Day) ──
+// ══════════════════════════════════════════
+//  DUA OF THE DAY
+// ══════════════════════════════════════════
 const dotaBank = [
-  { arabic:'رَبِّ زِدْنِي عِلْمًا', transliteration:"Rabbi zidni 'ilma", translation_en:"My Lord, increase me in knowledge.", translation_ur:"اے میرے رب! میرے علم میں اضافہ فرما۔", source:"Quran 20:114", when_to_recite:"Before studying or seeking knowledge." },
-  { arabic:'حَسْبِيَ اللَّهُ لَا إِلَهَ إِلَّا هُوَ عَلَيْهِ تَوَكَّلْتُ', transliteration:"Hasbiyallahu la ilaha illa huwa, 'alayhi tawakkaltu", translation_en:"Allah is sufficient for me. There is no god but He. In Him I put my trust.", translation_ur:"مجھے اللہ کافی ہے، اس کے سوا کوئی معبود نہیں۔ میں اسی پر بھروسہ کرتا ہوں۔", source:"Quran 9:129", when_to_recite:"In times of worry or when facing difficulties." },
-  { arabic:'اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَافِيَةَ فِي الدُّنْيَا وَالآخِرَةِ', transliteration:"Allahumma inni as'alukal-'afiyata fid-dunya wal-akhirah", translation_en:"O Allah, I ask You for well-being in this world and the Hereafter.", translation_ur:"اے اللہ! میں دنیا اور آخرت میں عافیت مانگتا ہوں۔", source:"Sunan Abu Dawud 5074", when_to_recite:"Morning and evening." },
-  { arabic:'رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ', transliteration:"Rabbana atina fid-dunya hasanatan wa fil-akhirati hasanatan waqina 'adhab an-nar", translation_en:"Our Lord, give us good in this world and good in the Hereafter, and protect us from the punishment of the Fire.", translation_ur:"اے ہمارے رب! ہمیں دنیا میں بھلائی اور آخرت میں بھلائی دے اور ہمیں جہنم کے عذاب سے بچا۔", source:"Quran 2:201", when_to_recite:"Can be recited at any time — one of the most comprehensive duas." },
-  { arabic:'اللَّهُمَّ اغْفِرْ لِي وَارْحَمْنِي وَاهْدِنِي وَعَافِنِي وَارْزُقْنِي', transliteration:"Allahummaghfir li, warhamni, wahdini, wa'afini, warzuqni", translation_en:"O Allah, forgive me, have mercy on me, guide me, grant me well-being, and provide for me.", translation_ur:"اے اللہ! مجھے معاف کر، مجھ پر رحم فرما، مجھے ہدایت دے، مجھے عافیت دے اور مجھے رزق عطا فرما۔", source:"Sahih Muslim 2697", when_to_recite:"After each prayer." },
-  { arabic:'يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ', transliteration:"Ya Hayyu Ya Qayyum, bi-rahmatika astaghith", translation_en:"O Ever-Living, O Sustainer, in Your mercy I seek relief.", translation_ur:"اے زندہ! اے قائم رہنے والے! میں تیری رحمت کا سہارا لیتا ہوں۔", source:"Sunan al-Tirmidhi 3524", when_to_recite:"During sadness, distress, or difficulty." },
-  { arabic:'أَسْتَغْفِرُ اللَّهَ الَّذِي لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ وَأَتُوبُ إِلَيْهِ', transliteration:"Astaghfirullaha alladhi la ilaha illa huwal-Hayyul-Qayyumu wa atubu ilayh", translation_en:"I seek forgiveness from Allah, there is no god but He, the Ever-Living, the Sustainer, and I repent to Him.", translation_ur:"میں اللہ سے معافی مانگتا ہوں جس کے سوا کوئی معبود نہیں، وہ ہمیشہ زندہ اور قائم ہے، اور میں اس کی طرف توبہ کرتا ہوں۔", source:"Sunan Abu Dawud 1517", when_to_recite:"For forgiveness — especially in the morning." },
+  {arabic:'رَبِّ زِدْنِي عِلْمًا',transliteration:"Rabbi zidni 'ilma",translation_en:"My Lord, increase me in knowledge.",translation_ur:"اے میرے رب! میرے علم میں اضافہ فرما۔",source:"Quran 20:114",when_to_recite:"Before studying or seeking knowledge."},
+  {arabic:'حَسْبِيَ اللَّهُ لَا إِلَهَ إِلَّا هُوَ عَلَيْهِ تَوَكَّلْتُ',transliteration:"Hasbiyallahu la ilaha illa huwa, alayhi tawakkaltu",translation_en:"Allah is sufficient for me. In Him I put my trust.",translation_ur:"مجھے اللہ کافی ہے، میں اسی پر بھروسہ کرتا ہوں۔",source:"Quran 9:129",when_to_recite:"In times of worry or difficulty."},
+  {arabic:'رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ',transliteration:"Rabbana atina fid-dunya hasanatan wa fil-akhirati hasanatan waqina adhab an-nar",translation_en:"Our Lord, give us good in this world and Hereafter, and protect us from the Fire.",translation_ur:"اے ہمارے رب! دنیا اور آخرت میں بھلائی دے اور جہنم سے بچا۔",source:"Quran 2:201",when_to_recite:"Can be recited at any time."},
+  {arabic:'اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَافِيَةَ فِي الدُّنْيَا وَالآخِرَةِ',transliteration:"Allahumma inni as'alukal-afiyata fid-dunya wal-akhirah",translation_en:"O Allah, I ask You for well-being in this world and the Hereafter.",translation_ur:"اے اللہ! دنیا اور آخرت میں عافیت مانگتا ہوں۔",source:"Sunan Abu Dawud 5074",when_to_recite:"Morning and evening."},
+  {arabic:'يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ',transliteration:"Ya Hayyu Ya Qayyum, bi-rahmatika astaghith",translation_en:"O Ever-Living, O Sustainer, in Your mercy I seek relief.",translation_ur:"اے زندہ! اے قائم! تیری رحمت کا سہارا لیتا ہوں۔",source:"Sunan al-Tirmidhi 3524",when_to_recite:"During sadness or distress."},
+  {arabic:'أَسْتَغْفِرُ اللَّهَ الَّذِي لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ وَأَتُوبُ إِلَيْهِ',transliteration:"Astaghfirullaha alladhi la ilaha illa huwal-Hayyul-Qayyumu wa atubu ilayh",translation_en:"I seek forgiveness from Allah, there is no god but He, the Ever-Living, and I repent to Him.",translation_ur:"میں اللہ سے معافی مانگتا ہوں اور توبہ کرتا ہوں۔",source:"Sunan Abu Dawud 1517",when_to_recite:"For forgiveness, especially in the morning."},
+  {arabic:'اللَّهُمَّ اغْفِرْ لِي وَارْحَمْنِي وَاهْدِنِي وَعَافِنِي وَارْزُقْنِي',transliteration:"Allahummaghfir li, warhamni, wahdini, wa'afini, warzuqni",translation_en:"O Allah, forgive me, have mercy on me, guide me, grant me well-being, and provide for me.",translation_ur:"اے اللہ! معاف کر، رحم کر، ہدایت دے، عافیت دے اور رزق دے۔",source:"Sahih Muslim 2697",when_to_recite:"After each prayer."},
 ];
 let _dotaItem = dotaBank[new Date().getDay() % dotaBank.length];
 
-function renderDota() {
-  document.getElementById('dotaPreview').textContent = _dotaItem.arabic;
-}
+function renderDota() { document.getElementById('dotaPreview').textContent = _dotaItem.arabic; }
 function showDota() {
   document.getElementById('dotaContent').innerHTML = `
     <div class="arabic-text">${_dotaItem.arabic}</div>
     <div class="transliteration" style="margin:.65rem 0">${_dotaItem.transliteration}</div>
-    <div style="font-size:.82rem;color:var(--ink);line-height:1.7;margin-bottom:.5rem">${_dotaItem.translation_en}</div>
+    <div style="font-size:.85rem;color:var(--ink);line-height:1.7;margin-bottom:.5rem">${_dotaItem.translation_en}</div>
     <div class="translation-ur">${_dotaItem.translation_ur}</div>
-    <div style="margin-top:.65rem;font-size:.75rem;color:var(--ink-muted)"><strong style="color:var(--green-mid)">Source:</strong> ${_dotaItem.source} · <strong style="color:var(--green-mid)">When:</strong> ${_dotaItem.when_to_recite}</div>`;
-  openModal('dota');
+    <div style="margin-top:.65rem;font-size:.75rem;color:var(--ink-muted)"><strong style="color:var(--green-mid)">Source:</strong> ${_dotaItem.source} &nbsp;·&nbsp; <strong style="color:var(--green-mid)">When:</strong> ${_dotaItem.when_to_recite}</div>`;
+  document.getElementById('dotaModal').classList.add('show');
 }
 function shareDotaWA() {
-  const txt = `*Dua of the Day* ☽\n\n${_dotaItem.arabic}\n\n${_dotaItem.transliteration}\n\n_${_dotaItem.translation_en}_\n\nSource: ${_dotaItem.source}\n\nFind more: https://duafinder.netlify.app`;
-  window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank');
+  const txt = `*Dua of the Day* ☽\n\n${_dotaItem.arabic}\n\n${_dotaItem.transliteration}\n\n_${_dotaItem.translation_en}_\n\nSource: ${_dotaItem.source}\n\n🔍 Find more duas: https://mrbahramkhan.github.io/duafinder/`;
+  window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank');
 }
 function copyDota() {
   navigator.clipboard.writeText(`${_dotaItem.arabic}\n\n${_dotaItem.transliteration}\n\n${_dotaItem.translation_en}\n\nSource: ${_dotaItem.source}`);
   toast('Copied!');
 }
+function closeModal() { document.getElementById('dotaModal').classList.remove('show'); }
+document.getElementById('dotaModal').addEventListener('click',function(e){if(e.target===this)closeModal();});
 
-// ── TOPICS ──
-const topicsEn = ["Exam success","Job & rizq","Anxiety & stress","Good health","Marriage","Forgiveness","Protection from evil","Parents' health","Travel safety","Depression","Debt","Children"];
-const topicsUr = ["امتحان میں کامیابی","رزق اور نوکری","پریشانی","اچھی صحت","نکاح","گناہوں کی معافی","بری نظر","والدین","سفر","ڈپریشن","قرض","اولاد"];
-
-function setLang(lang) {
-  currentLang = lang;
-  const inp = document.getElementById('problemInput');
-  if (lang === 'ur') {
-    inp.classList.add('urdu-input'); inp.placeholder = 'مثلاً: میں بہت پریشان ہوں، مجھے اللہ سے مدد چاہیے...'; inp.setAttribute('dir','rtl');
-    document.getElementById('topicsLabel').textContent = 'فوری موضوعات:';
-  } else {
-    inp.classList.remove('urdu-input'); inp.placeholder = 'E.g. I am stressed about my exams and need Allah\'s help...'; inp.removeAttribute('dir');
-    document.getElementById('topicsLabel').textContent = 'Quick topics:';
-  }
-  document.getElementById('btnEn').classList.toggle('active', lang==='en');
-  document.getElementById('btnUr').classList.toggle('active', lang==='ur');
+// ══════════════════════════════════════════
+//  TOPICS
+// ══════════════════════════════════════════
+const topicsEn=['Exam success','Job & rizq','Anxiety & stress','Good health','Marriage','Forgiveness','Protection from evil',"Parents' health",'Travel safety','Depression','Debt','Children'];
+const topicsUr=['امتحان میں کامیابی','رزق اور نوکری','پریشانی','اچھی صحت','نکاح','گناہوں کی معافی','بری نظر','والدین','سفر','ڈپریشن','قرض','اولاد'];
+function setLang(lang){
+  currentLang=lang;
+  const inp=document.getElementById('problemInput');
+  if(lang==='ur'){inp.classList.add('urdu-input');inp.placeholder='مثلاً: میں بہت پریشان ہوں...';inp.setAttribute('dir','rtl');document.getElementById('topicsLabel').textContent='فوری موضوعات:';}
+  else{inp.classList.remove('urdu-input');inp.placeholder="E.g. I am stressed about my exams and need Allah's help...";inp.removeAttribute('dir');document.getElementById('topicsLabel').textContent='Quick topics:';}
+  document.getElementById('btnEn').classList.toggle('active',lang==='en');
+  document.getElementById('btnUr').classList.toggle('active',lang==='ur');
   renderPills();
 }
-function renderPills() {
-  const topics = currentLang==='ur' ? topicsUr : topicsEn;
-  document.getElementById('topicPills').innerHTML = topics.map(t =>
-    `<button class="topic-pill ${currentLang==='ur'?'urdu-pill':''}" onclick="setTopic('${t}')">${t}</button>`
-  ).join('');
+function renderPills(){
+  const topics=currentLang==='ur'?topicsUr:topicsEn;
+  document.getElementById('topicPills').innerHTML=topics.map(t=>`<button class="topic-pill ${currentLang==='ur'?'urdu-pill':''}" onclick="setTopic('${t}')">${t}</button>`).join('');
 }
-function setTopic(t) { document.getElementById('problemInput').value = t; }
+function setTopic(t){document.getElementById('problemInput').value=t;}
 
-// ── API KEY ──
-function saveApiKey() {
-  const k = document.getElementById('apiKeyInput').value.trim();
-  if (!k.startsWith('sk-')) { toast('Invalid key — must start with sk-'); return; }
-  apiKey = k;
-  localStorage.setItem('df_api_key', k);
-  document.getElementById('apiSetupCard').classList.add('hidden');
-  toast('✓ API key saved! You can now search.');
-}
-
-// ── SEARCH UI ──
-function updateSearchUI() {
-  const left = Math.max(0, FREE_LIMIT - searchCount);
-  document.getElementById('searchCount').textContent = searchCount;
-  document.getElementById('searchLimit').textContent = FREE_LIMIT;
-  const banner = document.getElementById('premiumBanner');
-  if (!isPremium) {
-    document.getElementById('searchesLeftText').textContent = left === 0 ? 'No free searches left.' : `${left} free search${left===1?'':'es'} left.`;
-    banner.classList.toggle('hidden', left > FREE_LIMIT * 0.6);
+// ══════════════════════════════════════════
+//  PAYMENT / PLAN UI
+// ══════════════════════════════════════════
+function updatePlanUI(){
+  if(isPremium){
+    document.getElementById('planSection').classList.add('hidden');
+    document.getElementById('premiumActiveSection').classList.remove('hidden');
+  } else {
+    document.getElementById('planSection').classList.remove('hidden');
+    document.getElementById('premiumActiveSection').classList.add('hidden');
   }
 }
+function updateSearchUI(){
+  const el=document.getElementById('searchCountEl');
+  if(isPremium){el.innerHTML='⭐ <strong>Premium</strong> — Unlimited searches';}
+  else{
+    const left=Math.max(0,FREE_LIMIT-searchCount);
+    el.innerHTML=`Free searches: <span>${left}</span> remaining today`;
+    document.getElementById('lockedOverlay').classList.toggle('show', left===0);
+  }
+}
+function choosePlan(plan){
+  selectedPlan=plan;
+  document.querySelectorAll('.plan-card').forEach(c=>c.style.outline='none');
+  event.currentTarget.style.outline='2px solid var(--gold)';
+  if(plan==='free'){useFree();}
+}
+function handlePayment(){
+  if(selectedPlan==='free'){useFree();return;}
+  const link=selectedPlan==='yearly'?STRIPE_YEARLY:STRIPE_MONTHLY;
+  // Add success redirect to URL
+  const successUrl=link+(link.includes('?')?'&':'?')+'success_url='+encodeURIComponent(window.location.href+'?success=1');
+  window.open(link,'_blank');
+  toast('Opening secure payment... After paying, click "Already paid?" below.');
+}
+function useFree(){
+  document.getElementById('planSection').classList.add('hidden');
+  toast('Using free plan — 3 searches per day');
+}
+function checkPremium(){
+  // In real app this would verify with Stripe webhook
+  // For now, ask for order confirmation
+  const code=prompt('Enter your payment confirmation code or email:');
+  if(code && code.length > 3){
+    activatePremium();
+    toast('✓ Premium activated! JazakAllah Khair 🌟');
+  } else {
+    toast('Please enter a valid confirmation.');
+  }
+}
+function activatePremium(){
+  isPremium=true;
+  localStorage.setItem('df_premium','true');
+  updatePlanUI();
+  updateSearchUI();
+}
+function scrollToPricing(){
+  document.getElementById('pricing').scrollIntoView({behavior:'smooth'});
+  document.getElementById('planSection').classList.remove('hidden');
+}
 
-// ── FIND DUA ──
-async function findDua() {
-  const problem = document.getElementById('problemInput').value.trim();
-  if (!problem) { toast('Please describe your situation first.'); return; }
-  if (!apiKey)  { toast('Please enter your API key above first.'); document.getElementById('apiSetupCard').classList.remove('hidden'); return; }
-  if (!isPremium && searchCount >= FREE_LIMIT) { openModal('paywall'); return; }
+// ══════════════════════════════════════════
+//  FIND DUA
+// ══════════════════════════════════════════
+async function findDua(){
+  const problem=document.getElementById('problemInput').value.trim();
+  if(!problem){toast('Please describe your situation first.');return;}
+  if(!API_KEY){toast('Admin: please set API key in admin panel.');return;}
+  if(!isPremium && searchCount>=FREE_LIMIT){
+    document.getElementById('lockedOverlay').classList.add('show');
+    scrollToPricing();
+    return;
+  }
+  const btn=document.getElementById('findBtn');
+  btn.disabled=true;
+  btn.innerHTML='<div class="loading-spinner" style="width:18px;height:18px;border-width:2px;margin:0"></div><span>Searching...</span>';
+  document.getElementById('output').innerHTML=`<div class="loading"><div class="loading-spinner"></div><p>Searching Quran & Hadith...</p><div class="loading-urdu">قرآن و حدیث سے دعائیں تلاش ہو رہی ہیں...</div></div>`;
+  document.getElementById('lockedOverlay').classList.remove('show');
 
-  const btn = document.getElementById('findBtn');
-  btn.disabled = true;
-  btn.innerHTML = '<div class="loading-spinner" style="width:18px;height:18px;border-width:2px;margin:0"></div><span>Searching...</span>';
-
-  document.getElementById('output').innerHTML = `<div class="loading"><div class="loading-spinner"></div><p>Searching Quran & Hadith...</p><div class="loading-urdu">قرآن و حدیث سے دعائیں تلاش ہو رہی ہیں...</div></div>`;
-
-  // Track
   searchCount++;
-  localStorage.setItem('df_search_count', searchCount);
-  let stats = JSON.parse(localStorage.getItem('df_stats') || '{"searches":0,"topics":{}}');
-  stats.searches = (stats.searches||0) + 1;
-  stats.topics[problem] = (stats.topics[problem]||0) + 1;
-  stats.lastSearch = new Date().toISOString();
-  localStorage.setItem('df_stats', JSON.stringify(stats));
-
-  // History
-  history = [{ text:problem, time:new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}), lang:currentLang }, ...history.filter(h=>h.text!==problem)].slice(0,10);
-  localStorage.setItem('df_history', JSON.stringify(history));
-  renderHistoryPanel();
+  localStorage.setItem('df_search_count',searchCount);
+  let stats=JSON.parse(localStorage.getItem('df_stats')||'{}');
+  stats.searches=(stats.searches||0)+1;
+  stats.topics=stats.topics||{};
+  stats.topics[problem]=(stats.topics[problem]||0)+1;
+  stats.lastSearch=new Date().toISOString();
+  localStorage.setItem('df_stats',JSON.stringify(stats));
   updateSearchUI();
 
-  const sys = `You are an Islamic scholar assistant. Return EXACTLY 3 relevant duas as raw JSON only (no markdown):
+  const sys=`You are an Islamic scholar assistant. Return EXACTLY 3 relevant duas as raw JSON only (no markdown):
 {"duas":[{"arabic":"","transliteration":"","translation_en":"","translation_ur":"Urdu Nastaliq","source":"e.g. Quran 2:286","source_type":"Quran or Hadith","when_to_recite":"","when_to_recite_ur":"","context":""}]}
-Only authentic duas. Accurate Arabic. Natural translations. Proper Urdu Nastaliq. Do not fabricate.`;
+Only authentic duas. Accurate Arabic. Proper Urdu Nastaliq. Do not fabricate references.`;
 
-  try {
-    const res = await fetch('https://api.anthropic.com/v1/messages', {
+  try{
+    const res=await fetch('https://api.anthropic.com/v1/messages',{
       method:'POST',
-      headers:{'Content-Type':'application/json','x-api-key':apiKey,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
-      body:JSON.stringify({model:'claude-sonnet-4-6',max_tokens:2500,system:sys,messages:[{role:'user',content:`Situation: "${problem}"\n\nReturn 3 authentic duas as JSON only.`}]})
+      headers:{'Content-Type':'application/json','x-api-key':API_KEY,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
+      body:JSON.stringify({model:'claude-sonnet-4-6',max_tokens:2500,system:sys,messages:[{role:'user',content:`Situation: "${problem}"\nReturn 3 authentic duas as JSON only.`}]})
     });
-    if (!res.ok) { const e=await res.json(); throw new Error(e.error?.message||`API ${res.status}`); }
-    const data = await res.json();
-    const parsed = JSON.parse(data.content[0].text.replace(/```json|```/g,'').trim());
-    _duas = parsed.duas;
-    renderResults(_duas, problem);
-  } catch(err) {
-    searchCount--; localStorage.setItem('df_search_count', searchCount);
-    document.getElementById('output').innerHTML = `<div class="error-box"><strong>Error:</strong> ${err.message}<br><small>Check your API key or internet connection.</small></div>`;
+    if(!res.ok){const e=await res.json();throw new Error(e.error?.message||`API ${res.status}`);}
+    const data=await res.json();
+    const parsed=JSON.parse(data.content[0].text.replace(/```json|```/g,'').trim());
+    _duas=parsed.duas;
+    renderResults(_duas,problem);
+  }catch(err){
+    searchCount--;localStorage.setItem('df_search_count',searchCount);
+    document.getElementById('output').innerHTML=`<div class="error-box"><strong>Error:</strong> ${err.message}<br><small>Check internet connection and try again.</small></div>`;
   }
   btn.disabled=false;
   btn.innerHTML='<span>Find Duas</span><span class="btn-urdu">— دعائیں تلاش کریں</span>';
 }
 
-function renderResults(duas, problem) {
-  document.getElementById('output').innerHTML = `
+function renderResults(duas,problem){
+  document.getElementById('output').innerHTML=`
     <div class="results-header">${duas.length} duas found for: "${problem}"</div>
     ${duas.map((d,i)=>`
     <article class="dua-card">
       <div class="dua-card-top">
-        <div style="display:flex;align-items:center;gap:9px;flex:1">
-          <div class="dua-number">${i+1}</div>
-          <div class="dua-context-top">${d.context||''}</div>
-        </div>
+        <div style="display:flex;align-items:center;gap:9px;flex:1"><div class="dua-number">${i+1}</div><div class="dua-context-top">${d.context||''}</div></div>
         <div class="dua-source-badge">${d.source}</div>
       </div>
       <div class="dua-card-body">
@@ -562,40 +543,36 @@ function renderResults(duas, problem) {
         ${d.when_to_recite?`<div class="dua-context-box"><strong>When to recite:</strong> ${d.when_to_recite}${d.when_to_recite_ur?`<div class="when-ur">${d.when_to_recite_ur}</div>`:''}</div>`:''}
         <div class="card-actions">
           <button class="action-btn" onclick="copyDua(${i})">⧉ Copy</button>
-          <button class="action-btn whatsapp-btn" onclick="shareWA(${i})">📱 WhatsApp</button>
+          <button class="action-btn wa-btn" onclick="shareWA(${i})">📱 WhatsApp</button>
           <button class="action-btn fav ${isFav(i)?'saved':''}" id="favBtn${i}" onclick="toggleFav(${i})">${isFav(i)?'❤️ Saved':'🤍 Save'}</button>
         </div>
       </div>
     </article>`).join('')}`;
 }
 
-// ── WHATSAPP SHARE ──
-function shareWA(i) {
-  const d = _duas[i];
-  const txt = `*${d.context||'Islamic Dua'}* ☽\n\n${d.arabic}\n\n${d.transliteration}\n\n_${d.translation_en}_\n\nSource: ${d.source}\n\n🔍 Find more duas: https://duafinder.netlify.app`;
-  window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank');
+function shareWA(i){
+  const d=_duas[i];
+  window.open('https://wa.me/?text='+encodeURIComponent(`*${d.context||'Islamic Dua'}* ☽\n\n${d.arabic}\n\n${d.transliteration}\n\n_${d.translation_en}_\n\nSource: ${d.source}\n\n🔍 Find more duas: https://mrbahramkhan.github.io/duafinder/`),'_blank');
 }
-
-// ── COPY ──
-function copyDua(i) {
-  const d = _duas[i];
-  navigator.clipboard.writeText(`${d.arabic}\n\n${d.transliteration}\n\n${d.translation_en}\n\nSource: ${d.source}\n\nhttps://duafinder.netlify.app`);
+function copyDua(i){
+  const d=_duas[i];
+  navigator.clipboard.writeText(`${d.arabic}\n\n${d.transliteration}\n\n${d.translation_en}\n\nSource: ${d.source}\n\nhttps://mrbahramkhan.github.io/duafinder/`);
   toast('Copied!');
 }
 
-// ── FAVORITES ──
-function isFav(i) { const d=_duas[i]; return d&&favorites.some(f=>f.arabic===d.arabic); }
-function toggleFav(i) {
-  const d=_duas[i]; if(!d)return;
+// FAVORITES
+function isFav(i){const d=_duas[i];return d&&favorites.some(f=>f.arabic===d.arabic);}
+function toggleFav(i){
+  const d=_duas[i];if(!d)return;
   const idx=favorites.findIndex(f=>f.arabic===d.arabic);
-  if(idx>-1){favorites.splice(idx,1);toast('Removed from favorites');}
+  if(idx>-1){favorites.splice(idx,1);toast('Removed');}
   else{favorites.push(d);toast('Saved ❤️');}
   localStorage.setItem('df_favorites',JSON.stringify(favorites));
   document.getElementById(`favBtn${i}`).innerHTML=isFav(i)?'❤️ Saved':'🤍 Save';
   document.getElementById(`favBtn${i}`).classList.toggle('saved',isFav(i));
   renderFavorites();
 }
-function renderFavorites() {
+function renderFavorites(){
   const sec=document.getElementById('favorites');
   const out=document.getElementById('favoritesOutput');
   if(!favorites.length){sec.style.display='none';return;}
@@ -608,49 +585,18 @@ function renderFavorites() {
         <div class="translation-en">${d.translation_en}</div>
         <div class="card-actions">
           <button class="action-btn" onclick="copyFav(${i})">⧉ Copy</button>
-          <button class="action-btn whatsapp-btn" onclick="shareWAFav(${i})">📱 WhatsApp</button>
+          <button class="action-btn wa-btn" onclick="shareWAFav(${i})">📱 WhatsApp</button>
           <button class="action-btn fav saved" onclick="removeFav(${i})">❤️ Remove</button>
         </div>
       </div>
     </div>`).join('');
 }
 function removeFav(i){favorites.splice(i,1);localStorage.setItem('df_favorites',JSON.stringify(favorites));renderFavorites();}
-function copyFav(i){const d=favorites[i];navigator.clipboard.writeText(`${d.arabic}\n\n${d.transliteration}\n\n${d.translation_en}\n\nSource: ${d.source}`);toast('Copied!');}
-function shareWAFav(i){const d=favorites[i];window.open('https://wa.me/?text='+encodeURIComponent(`${d.arabic}\n\n${d.translation_en}\n\nSource: ${d.source}\n\nhttps://duafinder.netlify.app`),'_blank');}
+function copyFav(i){navigator.clipboard.writeText(`${favorites[i].arabic}\n\n${favorites[i].translation_en}\n\nSource: ${favorites[i].source}`);toast('Copied!');}
+function shareWAFav(i){const d=favorites[i];window.open('https://wa.me/?text='+encodeURIComponent(`${d.arabic}\n\n${d.translation_en}\n\nSource: ${d.source}\n\nhttps://mrbahramkhan.github.io/duafinder/`),'_blank');}
 
-// ── HISTORY ──
-function toggleHistory() {
-  const p=document.getElementById('historyPanel');
-  p.classList.toggle('show');
-}
-function renderHistoryPanel() {
-  const list=document.getElementById('historyList');
-  if(!history.length){list.innerHTML='<div style="font-size:.8rem;color:var(--ink-muted)">No recent searches yet.</div>';return;}
-  list.innerHTML=history.map(h=>`<div class="history-item" onclick="useHistory('${h.text.replace(/'/g,"\\'")}','${h.lang}')"><span class="hi-text">🔍 ${h.text}</span><span class="hi-time">${h.time}</span></div>`).join('');
-}
-function useHistory(text,lang) {
-  if(lang!==currentLang)setLang(lang);
-  document.getElementById('problemInput').value=text;
-  document.getElementById('historyPanel').classList.remove('show');
-  document.getElementById('problemInput').focus();
-}
-function clearHistory(){history=[];localStorage.setItem('df_history','[]');renderHistoryPanel();toast('History cleared');}
-
-// ── PAYMENT ──
-function selectPlan(p){selectedPlan=p;document.getElementById('planMonthly').classList.toggle('selected',p==='monthly');document.getElementById('planYearly').classList.toggle('selected',p==='yearly');}
-function handlePayment(){window.open(selectedPlan==='yearly'?STRIPE_YEARLY:STRIPE_MONTHLY,'_blank');closeModal('paywall');toast('Redirecting to secure payment...');}
-
-// ── MODALS ──
-function openModal(id){document.getElementById(id+'Modal').classList.add('show');}
-function closeModal(id){document.getElementById(id+'Modal').classList.remove('show');}
-document.getElementById('paywallModal').addEventListener('click',function(e){if(e.target===this)closeModal('paywall');});
-document.getElementById('dotaModal').addEventListener('click',function(e){if(e.target===this)closeModal('dota');});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal('paywall');closeModal('dota');}});
-
-// ── TOAST ──
 function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2400);}
 
-// ── START ──
 init();
 </script>
 </body>
